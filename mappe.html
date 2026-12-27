@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mappe · PD3 Crew Archive</title><link rel="stylesheet" href="./nav.css?v=2">
+<link rel="prefetch" href="./">
+<link rel="prefetch" href="./tastierino.html">
+<link rel="prefetch" href="./abilita.html">
+<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="./icons/crew-180.png"><meta name="theme-color" content="#0e1917"><meta name="apple-mobile-web-app-capable" content="yes"><script defer src="./install.js"></script><link rel="stylesheet" href="./hud.css?v=continuous-bg-1"><link rel="stylesheet" href="./mappe.css?v=7"><script defer src="./heist-guides.js?v=3"></script><script defer src="./heist-walkthroughs.js?v=1"></script><script defer src="./mappe.js?v=7"></script></head>
+<body><header><div class="wrap"><div class="game-brand"><img src="./payday3-logo.svg" alt="PAYDAY 3" width="124" height="27"><span class="tool-mark">TOOLS</span></div><a class="backup-link" href="./backup.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l2 5v11H3V9zm-2 5h18m-12 4h6"/></svg>Backup</a></div></header>
+<main class="atlas wrap">
+  <section id="atlas-index" aria-labelledby="atlas-title">
+    <div class="atlas-intro"><p class="atlas-kicker">CRIME.NET / ATLANTE</p><h1 id="atlas-title" tabindex="-1">Mappe</h1><p>Scegli un colpo per aprire la sua scheda.</p></div>
+    <label class="atlas-search" for="mission-search">Cerca un colpo<input id="mission-search" type="search" placeholder="Es. Gold &amp; Sharke" autocomplete="off"></label>
+    <p id="mission-count" class="atlas-count" aria-live="polite"></p><div id="mission-list"></div>
+  </section>
+  <section id="atlas-detail" hidden aria-labelledby="mission-title">
+    <a class="atlas-back" href="#elenco" id="atlas-back">‹ Tutti i colpi</a>
+    <div class="atlas-intro"><p id="mission-kind" class="atlas-kicker"></p><h1 id="mission-title" tabindex="-1"></h1><p id="mission-alias" hidden></p></div>
+    <section class="atlas-sheet" aria-labelledby="mission-guide-title">
+      <h2 id="mission-guide-title">Guida rapida</h2>
+      <p id="mission-guide-mode" class="atlas-guide-mode"></p>
+      <div id="mission-guide-choices" class="atlas-guide-choices" role="group" aria-label="Approccio alla missione" hidden></div>
+      <ol id="mission-guide-steps" class="atlas-guide-steps"></ol>
+      <div id="mission-guide-links"></div>
+    </section>
+    <div class="atlas-sheet"><h2>Planimetria</h2><p id="map-note"></p><a class="atlas-primary" id="map-source" target="_blank" rel="noopener noreferrer" hidden>Apri planimetria ↗</a></div>
+    <section id="atlas-points" class="atlas-sheet" hidden aria-labelledby="points-title">
+       <h2 id="points-title">Punti d’interesse</h2><label for="floor-select">Zona</label><select id="floor-select"></select><ul id="points-list"></ul>
+    </section>
+  </section>
+</main><nav class="bottomnav" aria-label="Pagine Crew Archive"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 11v3h4v-3"/></svg><span>Loadout</span></a><a href="./mappe.html" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15"/></svg><span>Mappe</span></a><a href="./tastierino.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h.01 M12 5h.01 M18 5h.01 M6 11h.01 M12 11h.01 M18 11h.01 M6 17h.01 M12 17h.01 M18 17h.01 M12 22h.01"/></svg><span>Keypad</span></a><a href="./abilita.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v5m0 0H5v5m7-5h7v5"/><circle cx="12" cy="4" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg><span>Abilità</span></a></nav></body></html>

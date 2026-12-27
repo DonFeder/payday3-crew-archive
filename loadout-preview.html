@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Armi e statistiche · PAYDAY 3 Tools</title>
+<link rel="stylesheet" href="./loadout-preview.css?v=2">
+<header><div class="shell top"><a href="./" aria-label="Loadout attuale"><img src="./payday3-logo.svg" alt="PAYDAY 3"><b>TOOLS</b></a><a href="./">Torna al Loadout</a></div></header>
+<main class="shell">
+ <div class="page-title"><h1>Armi e statistiche</h1><p>Confronta armi e accessori senza modificare le build salvate.</p></div>
+ <div class="columns">
+  <section class="panel" aria-labelledby="catalog-title">
+   <h2 id="catalog-title">Arsenale</h2>
+   <div id="slot-tabs" class="tabs" aria-label="Tipo di arma"></div>
+   <div class="filters"><label>Categoria<select id="category"></select></label><label>Cerca<input id="filter" type="search" placeholder="Nome dell’arma"></label></div>
+   <small id="catalog-count" aria-live="polite"></small><div id="catalog" class="catalog"></div>
+  </section>
+  <section class="panel weapon-detail" aria-labelledby="name">
+   <div class="weapon-heading"><div><span id="type"></span><h2 id="name"></h2></div><span id="lock" hidden>🔒 DLC</span></div>
+   <div class="weapon-image"><img id="gear-image" alt="" hidden><span id="no-image" hidden>Immagine non verificata</span></div>
+   <div id="stats-panel"><h3>Statistiche</h3><div id="stats" class="stats" aria-live="polite"></div><small id="data-source"></small></div>
+   <div class="mod-heading"><h3>Accessori</h3><button id="reset" type="button">Azzera</button></div>
+   <div id="mod-controls"></div><div id="part-effects" aria-live="polite"></div>
+  </section>
+ </div>
+</main>
+<script src="./weapon-catalog.js?v=7"></script><script src="./loadout-stats.js?v=1"></script><script src="./loadout-preview.js?v=3"></script>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="64"
+   height="64"
+   viewBox="0 0 64 64"
+   fill="none"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="icon-3-g1-t1-1-v1.svg"
+   inkscape:version="1.4.2 (ebf0e94, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="10.71875"
+     inkscape:cx="-6.6705539"
+     inkscape:cy="45.620991"
+     inkscape:window-width="2880"
+     inkscape:window-height="1676"
+     inkscape:window-x="-12"
+     inkscape:window-y="-12"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="m 36.499962,23.17715 h 5.2949 v -0.8818 h 0.8828 v 1.7646 h 1.7647 v 0.8828 h -2.3545 l -0.294,0.8819 h -4.7656 l 0.1758,0.8769 2.3847,7.9492 h -2.6474 l -1.3252,-3.7861 h -2.1621 l -1.9356,2.9033 3.8438,7.9434 h 1.1377 v 2.0849 l 5.2949,1.4454 -1.5703,1.4043 -8.1387,-2.2872 h -2.8867 l -6.4375,1.962 -1.4443,-1.4883 6.3574,-1.8115 v -1.3096 h 1.1963 l -1.1963,-7.9434 3.2451,-4.8681 -0.5879,-0.9903 -1.4609,2.0147 h -2.4873 l -1.9268,3.0888 -1.7656,-1.7646 2.5801,-3.9971 -2.4532,-0.5439 v -2.2071 l 1.3243,-1.3232 h 0.8837 v -0.8818 h 1.7647 v 0.8818 h 7.5019 l -1.7646,-3.9717 h 2.2061 z m -7.6963,11.4932 1.4219,7.1093 h 3.6963 l -3.4122,-7.1093 z m -1.8691,-5.6289 h 1.6953 l 1.0527,-1.4522 h -1.8428 z"
+     fill="#ffffff"
+     id="path1" />
+  <path
+     d="M 60.114462,32.23855 32.063562,60.29045 4.0116618,32.23855 18.999362,17.25085 v 2.2486 l -12.7390902,12.7391 25.8032902,25.8033 25.8023,-25.8033 -12.802,-12.803 v -2.2486 z"
+     fill="#ffffff"
+     id="path2" />
+  <path
+     d="m 41.684062,11.0211 v 6.37685 l -9.5835,-8.5021596 -9.5845,8.5021596 V 11.0211 l 9.5845,-8.5021496 z"
+     fill="#ffffff"
+     id="path3" />
+</svg>

@@ -1,0 +1,122 @@
+/* Archive adapter for PAYDAY 3 Skills & Roles, with reversible migration. */
+(() => {
+  'use strict';
+  const D = globalThis.PD3_SKILLS_V3;
+  const KEY = 'pd3-crew-archive-v1';
+  const BACKUP = 'pd3-skills-legacy-backup-2026-12-27';
+  const MARK = 'pd3-skills-v3-migrated-2026-12-27';
+  const LOUD_MARK = 'pd3-loud-enforcer-migrated-2026-12-27';
+  const STANDARD_MARK = 'pd3-standard-presets-seeded-v1';
+  const LOUD_BACKUP = 'pd3-loud-before-enforcer-2026-12-27';
+
+  const byId = new Map(D.skills.map(s => [s.id, s]));
+  const roles = new Map(D.roles.map(r => [r.id,r]));
+  const normal = s => String(s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+  const byName = new Map(D.skills.flatMap(s=>[[normal(s.name),s],[normal(s.label),s]]));
+  const getSkill = s => byId.get(s?.skillId || s?.id) || byName.get(normal(s?.name));
+  const getRole = v => roles.get(v) || D.roles.find(r=>[r.name,r.label].some(n=>normal(n)===normal(v)));
+  const cap = n=>Math.max(0,Math.min(51,Math.trunc(Number(n)||0)));
+  const free = r => new Set(roles.get(r)?.free || []);
+  const effective = (r,paid)=>new Set([...free(r),...paid].filter(id=>byId.has(id)));
+  const cost = (r,paid)=>[...effective(r,paid)].reduce((n,i)=>n+(free(r).has(i)?0:byId.get(i).cost),0);
+  const serialize = (r,paid)=>[...effective(r,paid)].map(i=>{
+    const s=byId.get(i), gratis=free(r).has(i);
+    return {skillId:i,name:s.label,rank:gratis?'Gratis':'Equipaggiata',cost:gratis?0:s.cost};
+  }).sort((a,b)=>a.name.localeCompare(b.name,'it'));
+  const applyPreset = (b,p)=>({...b,role:roles.get(p.role).label,budget:String(p.budget),patch:D.version,skillsVersion:'3',skills:serialize(p.role,p.paid)});
+  const read = storage => {
+    const raw=storage.getItem(KEY);
+    if(raw===null)return [];
+    const v=JSON.parse(raw);
+    if(!Array.isArray(v))throw new Error('Archivio non leggibile');
+    return v;
+  };
+  // Exactly one migration per local browser; never overwrite custom gear or unrelated builds.
+  // If duplicate names exist, prefer supplied stable ID; otherwise seed a separate record.
+  function migrate(storage, seed) {
+    const raw=read(storage);
+    if(storage.getItem(MARK))return addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed);
+    const next=raw.slice();
+    for(const p of D.presets) {
+      const base=seed.find(b=>normal(b.name)===normal(p.name));
+      if(!base)throw new Error('Preset non disponibile');
+      let idx=next.findIndex(b=>b?.id===base.id);
+      if(idx<0){
+        const matches=next.map((b,i)=>normal(b?.name)===normal(p.name)?i:-1).filter(i=>i>=0);
+        if(matches.length===1)idx=matches[0];
+      }
+      if(idx>=0){
+        if(!p.name.startsWith('STANDARD ')&&String(next[idx].skillsVersion)!=='3')next[idx]=applyPreset(next[idx],p);
+      }else next.push(applyPreset(base,p));
+    }
+    if(raw.length&&!storage.getItem(BACKUP))storage.setItem(BACKUP,JSON.stringify({version:1,builds:raw}));
+    storage.setItem(KEY,JSON.stringify(next));
+    storage.setItem(MARK,'1');
+    return addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed);
+  }
+  // Add the three new standard templates once for existing users; never replace named custom builds.
+  function addStandardPresets(storage, builds, seed) {
+    if(storage.getItem(STANDARD_MARK))return builds;
+    let next=builds.slice();
+    for(const p of D.presets.filter(p=>p.name.startsWith('STANDARD '))){
+      const base=seed.find(b=>normal(b.name)===normal(p.name));
+      if(!base)throw new Error('Preset standard non disponibile');
+      if(!next.some(b=>b?.id===base.id||normal(b?.name)===normal(p.name)))next.push(applyPreset(base,p));
+    }
+    if(next.length!==builds.length)storage.setItem(KEY,JSON.stringify(next));
+    storage.setItem(STANDARD_MARK,'1');
+    return next;
+  }
+  // Upgrade the exact previous published FULL LOUD preset once.
+  // A customized skills selection, budget or role remains untouched.
+  function updateLoudPreset(storage, builds, seed) {
+    if(storage.getItem(LOUD_MARK))return builds;
+    const preset=D.presets.find(p=>p.name==='FULL LOUD');
+    const base=seed.find(b=>normal(b.name)===normal(preset.name));
+    const previous=preset.paid.filter(id=>id!=='bastion').concat('extra-protection');
+    const expected=new Set(previous);
+    const idx=builds.findIndex(b=>b?.id===base?.id ||
+      (normal(b?.name)===normal(preset.name)&&builds.filter(q=>normal(q?.name)===normal(preset.name)).length===1));
+    const b=builds[idx];
+    if(b&&String(b.skillsVersion)==='3'&&String(b.budget)==='47'&&getRole(b.role)?.id==='professional'){
+      const old=decode(b).paid;
+      if(old.size===expected.size&&[...old].every(id=>expected.has(id))){
+        if(!storage.getItem(LOUD_BACKUP))storage.setItem(LOUD_BACKUP,JSON.stringify(b));
+        builds=builds.slice();
+        builds[idx]=applyPreset(b,preset);
+        storage.setItem(KEY,JSON.stringify(builds));
+      }
+    }
+    storage.setItem(LOUD_MARK,'1');
+    return builds;
+  }
+  const restoreLegacy = storage=>storage.getItem(BACKUP);
+  // Legacy trees use Base/Asso and cannot be reliably converted. Keep them untouched until an explicit save.
+  function decode(b) {
+    const isV3=String(b?.skillsVersion)==='3';
+    const role=getRole(b?.role)?.id || 'professional';
+    const paid=new Set();
+    if(isV3)for(const raw of b.skills||[]){
+      const n=getSkill(raw);
+      if(n && !free(role).has(n.id))paid.add(n.id);
+    }
+    return {role,paid,budget:cap(isV3?b.budget:47),legacy:!isV3&&Boolean(b?.skills?.length)};
+  }
+  function save(storage, id, initial, role, paid, budget){
+    const builds=read(storage),idx=builds.findIndex(b=>b.id===id);
+    if(idx<0)throw new Error('Loadout non disponibile');
+    const b=builds[idx];
+    if(JSON.stringify([b.skills,b.role,b.budget,b.skillsVersion])!==initial)throw new Error('Loadout modificato in un’altra scheda: ricarica prima di salvare.');
+    if(!roles.has(role)||cost(role,paid)>cap(budget))throw new Error('Punti insufficienti');
+    if(String(b.skillsVersion)!=='3' && b.skills?.length){
+      const prior=storage.getItem(BACKUP);
+      const snapshot=prior?JSON.parse(prior):{version:1,builds:[]};
+      if(!snapshot.builds.some(x=>x.id===b.id&&JSON.stringify(x.skills)===JSON.stringify(b.skills))){
+        snapshot.builds.push(b);storage.setItem(BACKUP,JSON.stringify(snapshot));
+      }
+    }
+    const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
+    builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
+  }
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+})();

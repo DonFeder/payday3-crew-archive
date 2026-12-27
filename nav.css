@@ -1,0 +1,51 @@
+/* One navigation layout across all five pages. The highlight sits in the
+   active link itself, so snapshots can interpolate it. */
+nav.bottomnav{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;
+  gap:6px;width:min(460px,100%);padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px));
+  background:#0d1814;border:1px solid #304c41;border-radius:7px 7px 0 0;
+  box-sizing:border-box;isolation:isolate
+}
+nav.bottomnav>a{
+  grid-row:1;position:relative;isolation:isolate;z-index:1;min-width:0;min-height:54px;display:grid;
+  grid-template-rows:24px auto;gap:2px;place-items:center;
+  padding:3px 1px;border:1px solid transparent;border-radius:4px;
+  background:none;color:#adc2b5;text-decoration:none;
+  font-size:clamp(.68rem,2.8vw,.83rem);font-weight:700;white-space:nowrap
+}
+nav.bottomnav>a:nth-of-type(1){grid-column:1}
+nav.bottomnav>a:nth-of-type(2){grid-column:2}
+nav.bottomnav>a:nth-of-type(3){grid-column:3}
+nav.bottomnav>a:nth-of-type(4){grid-column:4}
+nav.bottomnav>a[aria-current=page]{background:none;border-color:transparent;color:#b6ffd6}
+nav.bottomnav>a:hover{color:#b6ffd6}
+nav.bottomnav>a:focus-visible{outline:2px solid #a5ffd0;outline-offset:-2px}
+nav.bottomnav>a svg{display:block;width:22px;height:22px}
+nav.bottomnav>a[aria-current=page]>.nav-indicator{
+  position:absolute;inset:0;z-index:-1;display:block;pointer-events:none;
+  border-radius:5px;border-top:2px solid #55e7a4;
+  background:linear-gradient(#16392b,#102119);
+}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition{navigation:auto}
+  nav.bottomnav{view-transition-name:crew-nav}
+  nav.bottomnav .nav-indicator{view-transition-name:crew-indicator}
+  body>main{view-transition-name:crew-content}
+  ::view-transition-group(*){animation-duration:210ms;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+  ::view-transition-group(crew-nav),::view-transition-group(crew-indicator){z-index:10}
+  ::view-transition-group(crew-indicator){z-index:11}
+  /* The marker is captured separately, and belongs beneath the labels. */
+  nav.bottomnav>a:nth-of-type(1){view-transition-name:crew-link-1}
+  nav.bottomnav>a:nth-of-type(2){view-transition-name:crew-link-2}
+  nav.bottomnav>a:nth-of-type(3){view-transition-name:crew-link-3}
+  nav.bottomnav>a:nth-of-type(4){view-transition-name:crew-link-4}
+  ::view-transition-group(crew-link-1),::view-transition-group(crew-link-2),
+  ::view-transition-group(crew-link-3),::view-transition-group(crew-link-4){z-index:12}
+  ::view-transition-group(crew-content){animation:none;z-index:1}
+  ::view-transition-old(crew-content){display:none}
+  ::view-transition-new(crew-content){animation:crew-content-in 150ms ease-out both}
+  ::view-transition-old(root){display:none}
+  ::view-transition-new(root){animation:none}
+  ::view-transition{pointer-events:none}
+  @keyframes crew-content-in{from{opacity:.8}to{opacity:1}}
+}
