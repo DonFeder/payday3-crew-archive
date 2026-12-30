@@ -9,6 +9,9 @@
   const STANDARD_MARK = 'pd3-standard-presets-seeded-v1';
   const FIFTY_MARK = 'pd3-presets-50-v1';
   const FIFTY_BACKUP = 'pd3-presets-before-50-2026-12-30';
+  const SNIPER_MARK = 'pd3-sniper-2026-12-30';
+  const CATALOG_MARK = 'pd3-cost-fix-2026-12-30';
+  const CATALOG_BACKUP = 'pd3-before-cost-fix-2026-12-30';
   const additions = {"FULL STEALTH": ["utility-belt", "pied-piper"], "STANDARD STEALTH": ["utility-belt", "pied-piper"], "FULL LOUD": ["breaking-point"], "STANDARD LOUD": ["breaking-point"], "Soma": ["stockpile-bags-plus"], "STANDARD SOMA": ["stockpile-bags-plus"]};
   const PERK_MARK = "pd3-specialties-2026-12-30";
   const PERK_BACKUP = "pd3-before-specialties-2026-12-30";
@@ -41,7 +44,7 @@
   };
   // Exactly one migration per local browser; never overwrite custom gear or unrelated builds.
   // If duplicate names exist, prefer supplied stable ID; otherwise seed a separate record.
-  function migrate(storage, seed) {
+  function migrateCore(storage, seed) {
     const raw=read(storage);
     if(storage.getItem(MARK))return updatePerkPresets(storage, updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed), seed), seed);
     const next=raw.slice();
@@ -112,7 +115,7 @@
       }
       const b=next[idx]; if(!b||String(b.skillsVersion)!=='3'||String(b.budget)!=='47'||getRole(b.role)?.id!==p.role)continue;
       const oldPreset=D.previousLoudPresets[p.name]||p;
-      const expected=new Set(oldPreset.paid.filter(id=>!additions[p.name].includes(id)));
+      const expected=new Set(oldPreset.paid.filter(id=>!(additions[p.name]||[]).includes(id)));
       const old=decode(b).paid;
       if(old.size!==expected.size||![...old].every(id=>expected.has(id)))continue;
       backups.push(b);next[idx]=applyPreset(b,oldPreset);
@@ -164,6 +167,34 @@
     if(backups.length){if(!storage.getItem(PERK_BACKUP))storage.setItem(PERK_BACKUP,JSON.stringify(backups));storage.setItem(KEY,JSON.stringify(next));}
     storage.setItem(PERK_MARK,'1');return next;
   }
+  // Seed the two real Victus sniper loadouts once for existing installations.
+  // Update only exact shipped Loud skills and reflect actual game skill cost in other builds.
+  function migrate(storage, seed) {
+    let builds=migrateCore(storage,seed);
+    if(!storage.getItem(SNIPER_MARK)){
+      const next=builds.slice();
+      for(const p of D.presets.filter(p=>p.name.startsWith('SNIPER '))){
+        const base=seed.find(x=>normal(x.name)===normal(p.name));
+        if(!next.some(b=>b.id===base.id||normal(b.name)===normal(p.name)))next.push(applyPreset(base,p));
+      }
+      if(next.length!==builds.length)storage.setItem(KEY,JSON.stringify(next));
+      storage.setItem(SNIPER_MARK,'1');builds=next;
+    }
+    if(!storage.getItem(CATALOG_MARK)){
+      const backups=[],next=builds.map(b=>{
+        if(String(b.skillsVersion)!=='3'||!Array.isArray(b.skills))return b;
+        const p=D.presets.find(p=>p.name.endsWith('LOUD')&&normal(p.name)===normal(b.name));
+        let paid=decode(b).paid;
+        if(p&&getRole(b.role)?.id===p.role&&String(b.budget)==='50'&&paid.has('scavenger')&&paid.size===p.paid.length+1&&p.paid.every(id=>paid.has(id)))paid.delete('scavenger');
+        const rows=b.skills.filter(x=>getSkill(x)?.id!=='scavenger'||paid.has('scavenger')).map(x=>getSkill(x)?.id==='crack-shot'&&x.rank!=='Gratis'?{...x,cost:5}:x);
+        if(JSON.stringify(rows)===JSON.stringify(b.skills))return b;
+        backups.push(b);return {...b,skills:rows};
+      });
+      if(backups.length){if(!storage.getItem(CATALOG_BACKUP))storage.setItem(CATALOG_BACKUP,JSON.stringify(backups));storage.setItem(KEY,JSON.stringify(next));}
+      storage.setItem(CATALOG_MARK,'1');builds=next;
+    }
+    return builds;
+  }
   const restoreLegacy = storage=>storage.getItem(BACKUP);
   // Legacy trees use Base/Asso and cannot be reliably converted. Keep them untouched until an explicit save.
   function decode(b) {
@@ -192,5 +223,5 @@
     const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
     builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
   }
-  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,PERK_MARK,PERK_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,PERK_MARK,PERK_BACKUP,SNIPER_MARK,CATALOG_MARK,CATALOG_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
 })();

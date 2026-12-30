@@ -186,3 +186,26 @@ button.skill-tile{position:relative;display:flex;flex-direction:column;align-ite
 
 /* Specialty badges and OVERKILL choices */
 .specialty-badge{display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.85rem;font-weight:600;line-height:1.2}.specialty-badge .part-thumb{width:2rem;height:2rem;flex:0 0 2rem;object-fit:contain}.overkill-perks{display:grid;gap:.5rem}.overkill-perks[hidden]{display:none}.overkill-perks h4{margin:.4rem 0 0}.overkill-perks>small{opacity:.7;font-size:.8rem}.overkill-perks .gear-choice{width:100%;min-width:0}.overkill-perks .gear-choice strong{overflow-wrap:anywhere}
+
+/* Review footer: show both in-game currencies and disclose partial data. */
+.build-cost{margin-top:1.25rem;padding:1rem;border:1px solid #43735b;border-radius:12px;background:linear-gradient(120deg,#1d3229,#101a16 70%);min-width:0}
+.build-cost h3{margin:0 0 .65rem;color:#c3f4d3}
+.cost-total-label{font:800 .7rem/1.25 system-ui,sans-serif;letter-spacing:.13em;color:#a0c0b0;margin:.2rem 0 .4rem}
+.cost-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.cost-amount{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.cost-amount img{flex:none;object-fit:contain}
+.cost-amount strong{color:#c6e9d2}
+.cost-stacks strong{color:#efefef}
+.cost-totals .cost-amount{padding:.65rem .45rem;background:#0b1511;border:1px solid #3b5d49;border-radius:8px;flex-wrap:wrap;font-size:clamp(.85rem,3.9vw,1.22rem)}
+.cost-totals .cost-amount small{flex-basis:100%;font-size:.72rem;color:#a7b9ad;padding-left:1.55rem}
+.cost-incomplete{color:#f3d18d;font-size:.8rem;margin:.6rem 0}
+.cost-details{margin-top:.75rem;font-size:.83rem}
+.cost-details summary{cursor:pointer;color:#b6dec4}
+.cost-group{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.5rem 0;margin-top:.5rem;border-bottom:1px solid #3b5d49}
+.cost-group b{margin-right:auto}
+.cost-details ul{list-style:none;padding:0;margin:0}
+.cost-details li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .45rem;padding:.35rem 0;border-bottom:1px solid #293d32;overflow-wrap:anywhere}
+.cost-line-value{text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:.25rem}
+.cost-line-note{grid-column:1/-1;color:#9fb6a8;font-size:.72rem;line-height:1.4}
+.cost-footnote{display:block;margin-top:.75rem;color:#9fb6a8;font-size:.72rem;line-height:1.4}
+@media(max-width:360px){.cost-totals .cost-amount{gap:.18rem}.cost-totals .cost-amount img{width:17px;height:17px}.cost-totals .cost-amount small{padding-left:1.15rem}.build-cost{padding:.6rem}}

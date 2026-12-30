@@ -41,6 +41,8 @@ function selectStep(n){
     for(const id of selected)dd.append(specialtyBadge(id));
    }
   }
+  const prices=Object.fromEntries(['primary','secondary','overkill','armor','plates','tool','deployable','throwable'].map(k=>[k,field(k).value]));
+  PD3_BUILD_COSTS.render($('#buildCost'),{...prices,attachments:editorParts},PD3_CATALOG);
  }
 }
 for(const [i,name] of stageNames.entries()){const b=el('button',name);b.type='button';b.onclick=()=>selectStep(i);$('#stepTabs').append(b)}
@@ -58,7 +60,7 @@ function show(a,shownStep=0){
 function snapshot(){const saved=readSaved().find(b=>b.id===id);return clean({...saved,id:id??uid(),attachments:editorParts,...Object.fromEntries(fields.filter(k=>field(k)).map(k=>[k,saved&&(k==='budget'||(k==='role'&&saved.skillsVersion==='3'))?saved[k]:field(k).value]))})}
 function list(){const l=$('#list');l.replaceChildren();$('#count').textContent=builds.length;
  if(!builds.length)l.append(el('small','Nessun loadout salvato.'));
- for(const b of builds){const btn=el('button',b.name);btn.className='btnList';btn.setAttribute('aria-current',String(b.id===id));btn.append(el('small',b.style+(b.skillsVersion==='3'?' · '+b.role+' · '+b.skills.reduce((n,s)=>n+s.cost,0)+'/'+b.budget+' pt':'')));btn.onclick=()=>{if(guard()){show(b,3);form.scrollIntoView({block:'nearest'});say('Aperto: '+b.name)}};l.append(btn)}
+ for(const b of builds){const btn=el('button',b.name);btn.className='btnList';btn.setAttribute('aria-current',String(b.id===id));btn.append(el('small',b.style+(b.skillsVersion==='3'?' · '+b.role+' · '+b.skills.reduce((n,s)=>n+s.cost,0)+'./'+b.budget+' pt':'')));btn.onclick=()=>{if(guard()){show(b,3);form.scrollIntoView({block:'nearest'});say('Aperto: '+b.name)}};l.append(btn)}
 }
 function openName(mode){
  nameMode=mode; nameEntry.value=mode==='new'?'':field('name').value;budgetEntry.value=mode==='new'?50:field('budget').value;
@@ -242,7 +244,7 @@ function installMods(k,details,fieldsBlock){
  const controls=el('div');controls.className='mod-controls';const stats=el('div');stats.className='inline-weapon-stats';stats.setAttribute('aria-live','polite');details.append(controls,stats);
  const parts=typeof PD3_CATALOG==='object'?PD3_CATALOG.parts:{};
  const labelMap={damage:'Danno',rpm:'Cadenza',mag:'Caricatore',reserve:'Munizioni max',recoilBar:'Rinculo',stabilityBar:'Stabilità',accuracyBar:'Precisione',handlingBar:'Maneggiamento',reload:'Ricarica',emptyReload:'Ricarica a vuoto',zoom:'Ingrandimento'};
- const formats={rpm:'/min',reload:' s',emptyReload:' s',zoom:'×'};const fmt=x=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(x);
+ const formats={rpm:'./min',reload:' s',emptyReload:' s',zoom:'×'};const fmt=x=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(x);
  function drawStats(w,picks){
   stats.replaceChildren(); if(!w)return;
   const base=w.stats??{},now=PD3_LOADOUT_STATS.calculate(base,picks).out;

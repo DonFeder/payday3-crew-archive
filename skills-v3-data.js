@@ -496,7 +496,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "stockpile-weapons",
    "name": "Stockpile: Weapons",
-   "label": "Scorta armi",
+   "label": "Scorta: armi",
    "category": "Logistica",
    "cost": 2,
    "icon": "./skills-v3/icons/stockpile-weapons.svg",
@@ -534,7 +534,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "armor-piercing",
    "name": "Armor-Piercing",
-   "label": "Armor-Piercing",
+   "label": "Perforazione di corazze",
    "category": "Potenza di fuoco",
    "cost": 3,
    "icon": "./skills-v3/icons/armor-piercing.svg",
@@ -635,7 +635,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "deadly-precision",
    "name": "Deadly Precision",
-   "label": "Deadly Precision",
+   "label": "Precisione letale",
    "category": "Potenza di fuoco",
    "cost": 3,
    "icon": "./skills-v3/icons/deadly-precision.svg",
@@ -1025,7 +1025,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "quick-draw",
    "name": "Quick Draw",
-   "label": "Quick Draw",
+   "label": "Estrazione rapida",
    "category": "Potenza di fuoco",
    "cost": 3,
    "icon": "./skills-v3/icons/quick-draw.svg",
@@ -1242,7 +1242,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "trauma-response",
    "name": "Trauma Response",
-   "label": "Trauma Response",
+   "label": "Risposta al trauma",
    "category": "Sopravvivenza",
    "cost": 3,
    "icon": "./skills-v3/icons/trauma-response.svg",
@@ -1380,7 +1380,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "combat-reload",
    "name": "Combat Reload",
-   "label": "Combat Reload",
+   "label": "Ricarica in combattimento",
    "category": "Potenza di fuoco",
    "cost": 4,
    "icon": "./skills-v3/icons/combat-reload.svg",
@@ -1396,7 +1396,7 @@ globalThis.PD3_SKILLS_V3 = {
    "name": "Crackshot",
    "label": "Occhio di falco",
    "category": "Potenza di fuoco",
-   "cost": 4,
+   "cost": 5,
    "icon": "./skills-v3/icons/crack-shot.svg",
    "requirement": "I90",
    "tags": [],
@@ -1480,7 +1480,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "hollow-point-rounds",
    "name": "Hollow-Point Rounds",
-   "label": "Hollow-Point Rounds",
+   "label": "Munizioni a punta cava",
    "category": "Potenza di fuoco",
    "cost": 4,
    "icon": "./skills-v3/icons/hollow-point-rounds.svg",
@@ -1578,7 +1578,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "seeing-red",
    "name": "Seeing Red",
-   "label": "Seeing Red",
+   "label": "Furore",
    "category": "Potenza di fuoco",
    "cost": 4,
    "icon": "./skills-v3/icons/seeing-red.svg",
@@ -1722,7 +1722,7 @@ globalThis.PD3_SKILLS_V3 = {
   {
    "id": "ricochet",
    "name": "Ricochet",
-   "label": "Ricochet",
+   "label": "Rimbalzo",
    "category": "Potenza di fuoco",
    "cost": 5,
    "icon": "./skills-v3/icons/ricochet.svg",
@@ -1958,7 +1958,6 @@ globalThis.PD3_SKILLS_V3 = {
     "speedloader",
     "crack-shot",
     "sweet-spot",
-    "scavenger",
     "utility-belt",
     "stockpile-bags",
     "stockpile-bags-plus",
@@ -2039,7 +2038,6 @@ globalThis.PD3_SKILLS_V3 = {
     "speedloader",
     "crack-shot",
     "sweet-spot",
-    "scavenger",
     "utility-belt",
     "stockpile-bags",
     "stockpile-bags-plusplus",
@@ -2083,6 +2081,50 @@ globalThis.PD3_SKILLS_V3 = {
     "stockpile-bags-plus"
    ],
    "budget": 50
+  },
+  {
+   "name": "SNIPER DLC",
+   "role": "sharpshooter",
+   "paid": [
+    "armor-piercing",
+    "deadly-precision",
+    "speedloader",
+    "combat-reload",
+    "crack-shot",
+    "hollow-point-rounds",
+    "seeing-red",
+    "quick-draw",
+    "sweet-spot",
+    "head-guard",
+    "bastion",
+    "extra-protection",
+    "trauma-response",
+    "unshakable",
+    "stockpile-weapons"
+   ],
+   "budget": 50
+  },
+  {
+   "name": "SNIPER STANDARD",
+   "role": "sharpshooter",
+   "paid": [
+    "armor-piercing",
+    "deadly-precision",
+    "speedloader",
+    "combat-reload",
+    "crack-shot",
+    "hollow-point-rounds",
+    "seeing-red",
+    "quick-draw",
+    "sweet-spot",
+    "head-guard",
+    "bastion",
+    "extra-protection",
+    "trauma-response",
+    "unshakable",
+    "stockpile-weapons"
+   ],
+   "budget": 50
   }
  ],
  "previousLoudPresets": {
@@ -2093,7 +2135,6 @@ globalThis.PD3_SKILLS_V3 = {
     "speedloader",
     "crack-shot",
     "sweet-spot",
-    "scavenger",
     "utility-belt",
     "stockpile-bags",
     "stockpile-bags-plus",
@@ -2118,7 +2159,6 @@ globalThis.PD3_SKILLS_V3 = {
     "speedloader",
     "crack-shot",
     "sweet-spot",
-    "scavenger",
     "utility-belt",
     "stockpile-bags",
     "stockpile-bags-plus",
