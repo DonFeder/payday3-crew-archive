@@ -109,3 +109,126 @@ nav.bottomnav>a:active svg{transform:scale(.84)}
 .review-plates i[data-plate="Adattiva"]{background:#d3aa68}
 @media(min-width:900px){.new-build-bar{position:static!important;width:min(1120px,calc(100% - 32px))!important;display:flex;justify-content:flex-start;padding:0 0 1rem!important}.new-build-bar .new-build{max-width:330px}}
 @media(max-width:899px){body:has(#editor:not([hidden])) .new-build-bar{position:static!important;width:calc(100% - 30px)!important;margin:1rem auto 0;padding:.15rem 0!important}}
+
+/* MOBILE-FIRST WORKSPACE: the loadout list and detail are separate screens.
+   Dark neutral cards + selective signals, no competing green surfaces. */
+:root{--app-bg:#0c1010;--app-surface:#151b1b;--app-surface-alt:#1b2421;--app-line:#30433b;--app-text:#f0f4ef;--app-secondary:#b3bfb7;--app-mint:#4de1a7}
+body:not(:has(.builder)){background:radial-gradient(ellipse 32rem 24rem at 95% -6%,#193a2e 0%,transparent 80%),#0b1210;min-height:100vh}
+body>header{background:#101816;box-shadow:0 3px 14px #0006;z-index:2}
+.hero{border-bottom:1px solid #31483d;background:radial-gradient(ellipse at 86% 40%,#2d58413b,transparent 55%),#141f1a}
+.hero .hero-copy h1{font-weight:950}.hero-mark{border-color:#3f6251}
+.archive-panel{background:#111917!important;border-color:#293c33!important;box-shadow:0 9px 28px #0004!important}
+.archive-filters{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 8px;margin:.2rem 0 .55rem;scroll-snap-type:x proximity}
+.archive-filters::-webkit-scrollbar{display:none}
+.archive-filter{font-size:.76rem;font-weight:700;padding:.38rem .65rem;min-height:38px;border-radius:20px;border:1px solid #33493d;background:#101a16;color:#b0c3b7;white-space:nowrap;scroll-snap-align:start;transition:background .18s,border-color .18s,color .18s}
+.archive-filter[aria-pressed=true]{background:#c5fbe0;color:#0a2718;border-color:#c5fbe0;box-shadow:0 2px 12px #5be4a31f}
+.archive-filter-count{font-size:.73rem;color:#99bab0;margin:0 0 .35rem}
+#list .btnList{grid-template-columns:minmax(0,1fr) 84px;min-height:84px;background:#1a2420;border-color:#35493d;padding:.66rem .7rem;border-radius:10px}
+#list .btnList[aria-current=true]{background:linear-gradient(120deg,#243b2d,#182820);box-shadow:0 0 0 1px var(--build-color),0 10px 25px #0005}
+.preset-thumb{grid-column:2;grid-row:1;height:59px;background:radial-gradient(ellipse at 45% 57%,#57826842,transparent 70%),#0d1712;border:1px solid #344e3d}
+.preset-info{grid-column:1;grid-row:1;gap:.28rem}
+.preset-name{font-size:.97rem;letter-spacing:-.018em;line-height:1.15;font-weight:870}
+.preset-weapon-name{font-size:.72rem;color:#b4c6ba;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:none;font-weight:550}
+#list .preset-meta{font-size:.69rem;gap:.2rem .3rem}
+.preset-points{padding:.12rem .25rem;letter-spacing:-.01em}
+.archive-back-button{display:none}
+.editor-toolbar{background:#14201a;border-radius:9px;padding:.65rem .65rem .15rem}
+.guided-head{padding:.3rem .15rem .55rem;margin-bottom:.4rem}
+.wizard-steps button{font-size:.78rem;background:#101914;min-height:44px}
+.wizard-steps [aria-current=step]{background:#285940;border-color:#7ce2ad}
+#reviewGear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;background:none;border:0;overflow:visible}
+#reviewGear .review-item{background:#18231e;border:1px solid #3b5145;border-radius:10px;overflow:hidden;min-width:0;display:flex;flex-direction:column;box-shadow:0 5px 15px #0003}
+#reviewGear .review-item>dt,#reviewGear .review-item>dd{border:0;background:none;padding:.5rem .65rem;display:block}
+#reviewGear .review-item>dt{color:#98b6a6;font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.66rem;padding-bottom:0}
+#reviewGear .review-item>dd{font-size:.92rem;color:#edf5ef;font-weight:750;line-height:1.35;min-width:0;flex:1}
+#reviewGear .review-gun{background:radial-gradient(ellipse at 50% 18%,#416c4b50 0%,transparent 70%),linear-gradient(150deg,#202c25,#151f1b 70%);border-color:#476452}
+#reviewGear .review-gun[data-field="overkill"]{border-color:#957448}
+#reviewGear .review-gun>dd{display:flex;flex-direction:column;gap:.32rem}
+.review-weapon-box{display:flex;flex-direction:column;gap:.48rem;align-items:stretch;font-size:1rem;line-height:1.2;min-width:0;text-align:left;margin:.1rem 0 .4rem}
+.review-weapon-box img{width:100%;height:86px;background:radial-gradient(ellipse at 50% 45%,#a9d4aa17,transparent 75%),#0a1510;border:1px solid #688b6b29;object-fit:contain;border-radius:8px;filter:drop-shadow(0 5px 5px #0006);padding:.3rem}
+.review-weapon-box span{font-weight:850;letter-spacing:-.02em;font-size:1rem}
+#reviewGear .specialty-badge{display:flex;align-items:center;gap:.38rem;font-size:.74rem;line-height:1.25;background:#0d1913;border:1px solid #3e584a;border-radius:6px;padding:.3rem;margin:0;min-width:0;color:#d7f0df;overflow-wrap:anywhere}
+#reviewGear .specialty-badge .part-thumb{width:24px;height:24px;flex:none}
+.review-equipment,.review-role{display:flex;align-items:center;gap:.5rem;min-width:0}
+.review-equipment img,.review-role img{width:48px;height:43px;object-fit:contain;flex:none;background:#0c1612;border:1px solid #3c5143;border-radius:7px;padding:3px}
+.review-points{display:flex;align-items:center;gap:.55rem}
+.points-ring{width:51px;height:51px;flex:none;border-radius:50%;background:conic-gradient(#60eda8 var(--p),#355241 0);display:grid;place-items:center;position:relative;isolation:isolate}
+.points-ring:before{content:"";position:absolute;inset:4px;background:#0d1b13;border-radius:50%;z-index:-1}
+.points-ring strong{font:800 .79rem ui-monospace,monospace;color:#d8f6e3}
+.review-points small{font-size:.64rem;line-height:1.25;color:#a5cfb5;font-weight:850}
+.review-plates i{height:8px;flex:1;max-width:32px}
+.build-cost{background:linear-gradient(160deg,#1d372a,#141f1a 80%);padding:1rem;border-radius:12px}
+.cost-total-label{letter-spacing:.1em;font-size:.73rem}
+.cost-totals .cost-amount{border:1px solid #446c55;background:#0b1811;padding:.7rem .5rem;min-height:75px}
+.cost-incomplete{padding:.4rem .5rem;background:#57422331;border:1px solid #9d783b45;border-radius:6px;line-height:1.4}
+.keypad-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,300px);margin:0 auto 1rem}
+.key-digit{display:grid;place-items:center;min-height:54px;background:#0a1510;border:1px solid #455b4b;border-radius:10px;color:#6a8373;font:850 1.5rem/1 ui-monospace,monospace;box-shadow:inset 0 2px 8px #0005}
+.key-digit.filled{color:#caffda;border-color:#6cdf9f;background:#193925;box-shadow:inset 0 0 0 1px #68e4a522,0 4px 8px #0005}
+.keypad-card .dial button{background:#212d25;border-color:#435b49;min-height:56px}
+.keypad-card .dial button[aria-label="Mostra codici"]:not(:disabled){background:#61d996;color:#0a2616}
+.keypad-card .dial button:disabled{background:#101a14;color:#6d8875}
+#keypadResults{transition:opacity .2s}
+.atlas-tile{background:#1b2721;border-color:#354b3d;min-height:64px}
+.atlas-tile .has-map{font-size:.72rem;border-radius:6px;color:#b4e4c1;background:#14251b}
+nav.bottomnav{background:#101c16;backdrop-filter:blur(14px);border-radius:13px 13px 0 0}
+nav.bottomnav>a[aria-current=page]>.nav-indicator{background:#2a5438;box-shadow:inset 0 2px 10px #9cf9b30a,0 4px 13px #0004}
+@media(max-width:760px){
+ .hero{padding:.85rem 0;min-height:116px}
+ .hero .hero-copy h1{font-size:clamp(1.9rem,6.7vw,2.45rem);line-height:.94;letter-spacing:-.045em;margin-bottom:.45rem}
+ .hero .hero-kicker{font-size:.63rem;margin-bottom:.4rem}
+ .hero-copy p.muted{font-size:.78rem;margin:0}.hero-mark{width:clamp(86px,23vw,122px)}
+ #list .btnList{grid-template-columns:minmax(0,1fr) 100px;min-height:81px}
+ .archive-panel{padding:.65rem!important}.archive-heading{min-height:34px}
+ #list .preset-thumb{height:58px}
+ body.editor-open>header,body.editor-open>.hero,body.editor-open #build>aside{display:none!important}
+ body.editor-open #build{display:block!important;margin:0}
+ body.editor-open main.wrap{width:min(100%,560px);max-width:none;padding:0 .6rem}
+ body.editor-open #editor .guided{margin:.25rem 0 0;padding:.5rem;border:0;background:none;box-shadow:none}
+ body.editor-open .editor-toolbar{position:sticky;top:0;z-index:13;background:#111d17ee;backdrop-filter:blur(14px);box-shadow:0 8px 18px #0004;padding:.5rem .55rem .15rem}
+ .archive-back-button{display:flex;align-items:center;gap:.3rem;min-height:40px;padding:.2rem .25rem;border:0;background:transparent;color:#a3efc3;font-size:.82rem;font-weight:750;margin:0 0 .2rem}
+ .archive-back-button svg{width:23px;height:23px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .guided-head h2{font-size:1.35rem}.guided-head .eyebrow{font-size:.63rem}
+ .wizard-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin:0 0 .4rem}
+ .wizard-steps button{font-size:.65rem;min-height:38px;padding:.2rem .05rem;white-space:normal;line-height:1.12}
+ body.editor-open .wizard-panel{scroll-margin-top:9rem}
+ body.editor-open .wizard-panel>h3{font-size:1.12rem;margin:.8rem 0 .55rem}
+ body.editor-open #reviewGear{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.15rem}
+ #reviewGear .review-gun[data-field="primary"]{grid-column:1/-1}
+ .review-gun[data-field="primary"] .review-weapon-box{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+ .review-gun[data-field="primary"] .review-weapon-box img{height:83px}
+ .review-gun[data-field="secondary"] .review-weapon-box img,.review-gun[data-field="overkill"] .review-weapon-box img{height:66px}
+ #reviewGear .review-item>dt{font-size:.64rem;padding:.5rem .52rem 0}
+ #reviewGear .review-item>dd{font-size:.8rem;padding:.35rem .52rem .58rem}
+ .review-weapon-box span{font-size:.88rem}
+ #reviewGear .specialty-badge{font-size:.68rem;padding:.26rem;gap:.25rem}
+ #reviewGear .specialty-badge .part-thumb{width:22px;height:22px}
+ #reviewGear .review-item[data-field="budget"]{grid-column:auto}
+ .review-equipment img,.review-role img{width:36px;height:34px}
+ .points-ring{width:44px;height:44px}
+ body.editor-open .wizard-nav{position:sticky;bottom:calc(67px + env(safe-area-inset-bottom,0px));background:#122219eb;backdrop-filter:blur(14px);padding:.55rem .45rem;border-radius:9px;border:1px solid #3f5847;z-index:12;box-shadow:0 -8px 22px #0005}
+ body.editor-open #nameDialog .wizard-nav{position:static;background:none;border:0;box-shadow:none}
+ body.editor-open .new-build-bar{display:none!important}
+ body.editor-open{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+ body.editor-open #status:not([hidden]){bottom:calc(127px + env(safe-area-inset-bottom,0px))}
+ body.editor-open #openSkills{min-height:48px}
+}
+@media(max-width:360px){
+ .wizard-steps button{font-size:.59rem}.review-weapon-box span{font-size:.8rem}
+ #list .btnList{grid-template-columns:minmax(0,1fr) 83px}
+ .review-equipment,.review-role{gap:.35rem}.review-equipment img,.review-role img{width:30px}
+}
+@media(prefers-reduced-motion:reduce){.archive-filter,.key-digit,#reviewGear .review-item{transition:none!important}}
+.step-short{display:none}
+@media(max-width:760px){
+ .step-full{display:none}
+ .step-short{display:inline}
+ .wizard-steps button{font-size:.72rem;min-height:44px;letter-spacing:-.02em}
+ .archive-back-button{min-height:44px}
+}
+@media(max-width:450px){
+ #gear{grid-template-columns:minmax(0,1fr)!important}
+ #gear .gun-card{grid-column:1/-1;padding:.65rem!important}
+ #gear .gun-card .weapon{grid-template-rows:96px auto;min-height:116px}
+ #gear .gun-card .weapon svg,#gear .gun-card .weapon .gear-render{height:96px}
+ #gear .weapon-select{min-height:44px}
+}
