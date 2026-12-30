@@ -43,7 +43,7 @@ for(const [value,brief] of [['Stealth','Senza farti notare'],['Loud','Pronto all
 }
 function show(a,shownStep=0){
  id=a?.id??null;editorParts=cleanParts(a?.attachments);
- for(const k of fields)if(field(k))field(k).value=a?.[k]??({style:'Stealth',budget:'47'}[k]??'');
+ for(const k of fields)if(field(k))field(k).value=a?.[k]??({style:'Stealth',budget:'50'}[k]??'');
  field('role').readOnly=a?.skillsVersion==='3';
  $('#openSkills').href=id?'./abilita.html?loadout='+encodeURIComponent(id):'./abilita.html';
  $('#openSkills').hidden=!id;$('#skillHint').hidden=!!id;$('#remove').hidden=!id;$('#duplicate').hidden=!id;
@@ -55,7 +55,7 @@ function list(){const l=$('#list');l.replaceChildren();$('#count').textContent=b
  for(const b of builds){const btn=el('button',b.name);btn.className='btnList';btn.setAttribute('aria-current',String(b.id===id));btn.append(el('small',b.style+(b.skillsVersion==='3'?' · '+b.role+' · '+b.skills.reduce((n,s)=>n+s.cost,0)+'/'+b.budget+' pt':'')));btn.onclick=()=>{if(guard()){show(b,3);form.scrollIntoView({block:'nearest'});say('Aperto: '+b.name)}};l.append(btn)}
 }
 function openName(mode){
- nameMode=mode; nameEntry.value=mode==='new'?'':field('name').value;budgetEntry.value=mode==='new'?47:field('budget').value;
+ nameMode=mode; nameEntry.value=mode==='new'?'':field('name').value;budgetEntry.value=mode==='new'?50:field('budget').value;
  $('#nameTitle').textContent=mode==='new'?'Nuovo loadout':'Rinomina loadout';
  $('#newBudgetLabel').hidden=mode!=='new';budgetEntry.disabled=mode!=='new';
  $('#confirmName').textContent=mode==='new'?'Inizia':'Conferma';nameDialog.showModal();nameEntry.focus();

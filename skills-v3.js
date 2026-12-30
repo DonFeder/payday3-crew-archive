@@ -6,7 +6,7 @@ const button=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onc
 const icon=(s)=>{const i=el('img');i.src=s.icon;i.alt='';i.loading='lazy';return i};
 const categories=['Tutte','Astuzia','Potenza di fuoco','Logistica','Arsenale','Sopravvivenza'];
 const categoryDisplay={'Tutte':'Tutto','Astuzia':'Astuzia','Potenza di fuoco':'Fuoco','Logistica':'Logistica','Arsenale':'Arsenale','Sopravvivenza':'Sopravv.'};
-let builds=[], state={id:'',role:'professional',paid:new Set(),budget:47,category:'Tutte',detail:null,dirty:false,legacy:false,original:null},toast;
+let builds=[], state={id:'',role:'professional',paid:new Set(),budget:50,category:'Tutte',detail:null,dirty:false,legacy:false,original:null},toast;
 const say=t=>{let s=$('status');s.textContent=t;s.hidden=false;clearTimeout(toast);toast=setTimeout(()=>s.hidden=true,4200)};
 const used=()=>S.cost(state.role,state.paid), effective=()=>S.effective(state.role,state.paid), free=()=>S.free(state.role), left=()=>state.budget-used();
 const initial=b=>JSON.stringify([b.skills,b.role,b.budget,b.skillsVersion]);

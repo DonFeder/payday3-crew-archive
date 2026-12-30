@@ -7,6 +7,9 @@
   const MARK = 'pd3-skills-v3-migrated-2026-12-27';
   const LOUD_MARK = 'pd3-loud-enforcer-migrated-2026-12-27';
   const STANDARD_MARK = 'pd3-standard-presets-seeded-v1';
+  const FIFTY_MARK = 'pd3-presets-50-v1';
+  const FIFTY_BACKUP = 'pd3-presets-before-50-2026-12-30';
+  const additions = {"FULL STEALTH": ["utility-belt", "pied-piper"], "STANDARD STEALTH": ["utility-belt", "pied-piper"], "FULL LOUD": ["breaking-point"], "STANDARD LOUD": ["breaking-point"], "Soma": ["stockpile-bags-plus"], "STANDARD SOMA": ["stockpile-bags-plus"]};
   const LOUD_BACKUP = 'pd3-loud-before-enforcer-2026-12-27';
 
   const byId = new Map(D.skills.map(s => [s.id, s]));
@@ -35,7 +38,7 @@
   // If duplicate names exist, prefer supplied stable ID; otherwise seed a separate record.
   function migrate(storage, seed) {
     const raw=read(storage);
-    if(storage.getItem(MARK))return addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed);
+    if(storage.getItem(MARK))return updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed);
     const next=raw.slice();
     for(const p of D.presets) {
       const base=seed.find(b=>normal(b.name)===normal(p.name));
@@ -52,7 +55,7 @@
     if(raw.length&&!storage.getItem(BACKUP))storage.setItem(BACKUP,JSON.stringify({version:1,builds:raw}));
     storage.setItem(KEY,JSON.stringify(next));
     storage.setItem(MARK,'1');
-    return addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed);
+    return updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed), seed);
   }
   // Add the three new standard templates once for existing users; never replace named custom builds.
   function addStandardPresets(storage, builds, seed) {
@@ -73,7 +76,7 @@
     if(storage.getItem(LOUD_MARK))return builds;
     const preset=D.presets.find(p=>p.name==='FULL LOUD');
     const base=seed.find(b=>normal(b.name)===normal(preset.name));
-    const previous=preset.paid.filter(id=>id!=='bastion').concat('extra-protection');
+    const previous=preset.paid.filter(id=>id!=='bastion'&&!additions[preset.name].includes(id)).concat('extra-protection');
     const expected=new Set(previous);
     const idx=builds.findIndex(b=>b?.id===base?.id ||
       (normal(b?.name)===normal(preset.name)&&builds.filter(q=>normal(q?.name)===normal(preset.name)).length===1));
@@ -90,6 +93,31 @@
     storage.setItem(LOUD_MARK,'1');
     return builds;
   }
+  // Upgrade only an exact earlier preset, preserving custom equipment, notes and unrelated builds.
+  function updateFiftyPresets(storage, builds, seed) {
+    if(storage.getItem(FIFTY_MARK))return builds;
+    const next=builds.slice(), backups=[];
+    for(const p of D.presets){
+      const base=seed.find(b=>normal(b.name)===normal(p.name));
+      if(!base)continue;
+      let idx=next.findIndex(b=>b?.id===base.id);
+      if(idx<0){
+        const matches=next.map((b,i)=>normal(b?.name)===normal(p.name)?i:-1).filter(i=>i>=0);
+        if(matches.length===1)idx=matches[0];
+      }
+      const b=next[idx]; if(!b||String(b.skillsVersion)!=='3'||String(b.budget)!=='47'||getRole(b.role)?.id!==p.role)continue;
+      const expected=new Set(p.paid.filter(id=>!additions[p.name].includes(id)));
+      const old=decode(b).paid;
+      if(old.size!==expected.size||![...old].every(id=>expected.has(id)))continue;
+      backups.push(b);next[idx]=applyPreset(b,p);
+    }
+    if(backups.length){
+      if(!storage.getItem(FIFTY_BACKUP))storage.setItem(FIFTY_BACKUP,JSON.stringify(backups));
+      storage.setItem(KEY,JSON.stringify(next));
+    }
+    storage.setItem(FIFTY_MARK,'1');
+    return next;
+  }
   const restoreLegacy = storage=>storage.getItem(BACKUP);
   // Legacy trees use Base/Asso and cannot be reliably converted. Keep them untouched until an explicit save.
   function decode(b) {
@@ -100,7 +128,7 @@
       const n=getSkill(raw);
       if(n && !free(role).has(n.id))paid.add(n.id);
     }
-    return {role,paid,budget:cap(isV3?b.budget:47),legacy:!isV3&&Boolean(b?.skills?.length)};
+    return {role,paid,budget:cap(isV3?b.budget:50),legacy:!isV3&&Boolean(b?.skills?.length)};
   }
   function save(storage, id, initial, role, paid, budget){
     const builds=read(storage),idx=builds.findIndex(b=>b.id===id);
@@ -118,5 +146,5 @@
     const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
     builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
   }
-  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
 })();
