@@ -183,3 +183,6 @@ button.skill-tile{position:relative;display:flex;flex-direction:column;align-ite
 #gear .equip-has-img span{grid-column:3;grid-row:1/3}
 .plate-panel{display:grid;gap:.35rem}.plate-panel h4{margin:.25rem 0 0}
 .plate-symbol{display:grid;place-items:center;height:40px;color:#b4eed0;font-size:1.6rem}
+
+/* Specialty badges and OVERKILL choices */
+.specialty-badge{display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.85rem;font-weight:600;line-height:1.2}.specialty-badge .part-thumb{width:2rem;height:2rem;flex:0 0 2rem;object-fit:contain}.overkill-perks{display:grid;gap:.5rem}.overkill-perks[hidden]{display:none}.overkill-perks h4{margin:.4rem 0 0}.overkill-perks>small{opacity:.7;font-size:.8rem}.overkill-perks .gear-choice{width:100%;min-width:0}.overkill-perks .gear-choice strong{overflow-wrap:anywhere}

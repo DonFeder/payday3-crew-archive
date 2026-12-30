@@ -2,7 +2,7 @@
 const {entries,parts,curves}=PD3_CATALOG;
 const $=s=>document.querySelector(s), el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};
 const slots={primary:'Primaria',secondary:'Secondaria',overkill:'Overkill'};
-const partSlots={sight:'Ottica',barrelExtension:'Volata / silenziatore',barrel:'Canna',grip:'Impugnatura',mag:'Caricatore',stock:'Calcio',verticalGrip:'Impugnatura anteriore',ammo:'Munizioni',perk1:'Specialità'};
+const partSlots={perk2:'Specialità · Slot 2',perk3:'Specialità · Slot 3',sight:'Ottica',barrelExtension:'Volata / silenziatore',barrel:'Canna',grip:'Impugnatura',mag:'Caricatore',stock:'Calcio',verticalGrip:'Impugnatura anteriore',ammo:'Munizioni',perk1:'Specialità'};
 const modLabels={OverallRecoil:'Rinculo complessivo',HorizontalRecoil:'Rinculo orizzontale',VerticalRecoil:'Rinculo verticale',OverallGunkick:'Contraccolpo',InitialRecoil:'Rinculo iniziale',DamageDistance:'Portata del danno',OverallSpread:'Dispersione',OverallSwapSpeed:'Velocità di estrazione',TargetingTransitionTime:'Transizione in mira',OverallReloadPlayRate:'Velocità di ricarica'};
 const state={slot:'primary',active:entries.find(x=>x.name==='CAR-4'),choices:{}};
 const fmt=(x,d=2)=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:d}).format(x);
@@ -72,13 +72,14 @@ function renderWeapon(){
  const list=$('#mod-controls');list.replaceChildren();
  const opts=Object.entries(w.choices).filter(([,v])=>v.length);
  $('#reset').disabled=w.lockedDlc||!opts.length;
+ if(w.fixedPerk&&parts[w.fixedPerk]){const s=el('p');s.className='notes';const im=el('img');im.src=parts[w.fixedPerk].img;im.alt='';im.width=36;im.height=36;s.append(im,document.createTextNode(' '+parts[w.fixedPerk].displayName+' · Originale'));list.append(s)}
  if(w.lockedDlc||!opts.length){const t=el('p',w.lockedDlc?'Solo consultazione. Questo DLC non è disponibile sul tuo account.':w.iconic?'Preset completo non ancora verificato.':'Accessori compatibili non ancora verificati.');t.className='notes';list.append(t)}
  else{
   const grid=el('div');grid.className='mod-grid';
   for(const [k,values] of opts){
    const l=el('label',partSlots[k]??k), s=el('select'),def=el('option','Di serie');def.value='';s.setAttribute('aria-label',partSlots[k]??k);s.append(def);
    for(const id of values){const o=el('option',parts[id].displayName);o.value=id;s.append(o)}
-   s.value=state.choices[k]??'';s.onchange=()=>{state.choices[k]=s.value;renderStats()};l.append(s);grid.append(l)
+   s.value=state.choices[k]??'';const im=el('img');im.width=36;im.height=36;im.alt='';const paint=()=>{const p=parts[s.value];im.hidden=!p?.perkType||!p?.img;if(!im.hidden)im.src=p.img};s.onchange=()=>{state.choices[k]=s.value;paint();renderStats()};l.append(s);if(k.startsWith('perk')||k==='ammo'){l.append(im);paint()}grid.append(l)
   }
   list.append(grid);
  }

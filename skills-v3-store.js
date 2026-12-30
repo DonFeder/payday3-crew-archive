@@ -10,6 +10,8 @@
   const FIFTY_MARK = 'pd3-presets-50-v1';
   const FIFTY_BACKUP = 'pd3-presets-before-50-2026-12-30';
   const additions = {"FULL STEALTH": ["utility-belt", "pied-piper"], "STANDARD STEALTH": ["utility-belt", "pied-piper"], "FULL LOUD": ["breaking-point"], "STANDARD LOUD": ["breaking-point"], "Soma": ["stockpile-bags-plus"], "STANDARD SOMA": ["stockpile-bags-plus"]};
+  const PERK_MARK = "pd3-specialties-2026-12-30";
+  const PERK_BACKUP = "pd3-before-specialties-2026-12-30";
   const DLC_MARK = "pd3-loud-anti-dozer-2026-12-30";
   const DLC_BACKUP = "pd3-before-anti-dozer-2026-12-30";
   const oldGear = {"FULL LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}}}, "STANDARD LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}, "secondary": {"sight": "Sight_Box", "mag": "S403_Mag_Extended"}}}};
@@ -41,7 +43,7 @@
   // If duplicate names exist, prefer supplied stable ID; otherwise seed a separate record.
   function migrate(storage, seed) {
     const raw=read(storage);
-    if(storage.getItem(MARK))return updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed), seed);
+    if(storage.getItem(MARK))return updatePerkPresets(storage, updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed), seed), seed);
     const next=raw.slice();
     for(const p of D.presets) {
       const base=seed.find(b=>normal(b.name)===normal(p.name));
@@ -58,7 +60,7 @@
     if(raw.length&&!storage.getItem(BACKUP))storage.setItem(BACKUP,JSON.stringify({version:1,builds:raw}));
     storage.setItem(KEY,JSON.stringify(next));
     storage.setItem(MARK,'1');
-    return updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed), seed), seed);
+    return updatePerkPresets(storage, updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed), seed), seed), seed);
   }
   // Add the three new standard templates once for existing users; never replace named custom builds.
   function addStandardPresets(storage, builds, seed) {
@@ -142,6 +144,26 @@
     storage.setItem(DLC_MARK,'1');
     return next;
   }
+  function updatePerkPresets(storage, builds, seed) {
+    if(storage.getItem(PERK_MARK))return builds;
+    const next=builds.slice(),backups=[];
+    for(let i=0;i<next.length;i++){
+      const b=next[i],base=seed.find(q=>q.id===b?.id);
+      if(!base)continue;
+      const attachments={...b.attachments};let changed=false;
+      for(const slot of ['primary','secondary','overkill']){
+        if(b[slot]!==base[slot])continue;
+        const picks={...attachments[slot]};
+        for(const [group,val] of Object.entries(base.attachments?.[slot]||{})){
+          if((group.startsWith('perk')||group==='ammo')&&!picks[group]){picks[group]=val;changed=true;}
+        }
+        if(Object.keys(picks).length)attachments[slot]=picks;
+      }
+      if(changed){backups.push(b);next[i]={...b,attachments};}
+    }
+    if(backups.length){if(!storage.getItem(PERK_BACKUP))storage.setItem(PERK_BACKUP,JSON.stringify(backups));storage.setItem(KEY,JSON.stringify(next));}
+    storage.setItem(PERK_MARK,'1');return next;
+  }
   const restoreLegacy = storage=>storage.getItem(BACKUP);
   // Legacy trees use Base/Asso and cannot be reliably converted. Keep them untouched until an explicit save.
   function decode(b) {
@@ -170,5 +192,5 @@
     const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
     builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
   }
-  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,PERK_MARK,PERK_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
 })();

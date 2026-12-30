@@ -34,7 +34,13 @@ function selectStep(n){
  $('#previousStep').textContent=step?'Indietro':'Chiudi';$('#nextStep').hidden=step===3;$('#saveBuild').hidden=step!==3;
  if(step===3){
   const review=$('#reviewGear');review.replaceChildren();
-  for(const [k,name] of [['style','Approccio'],['primary','Primaria'],['secondary','Secondaria'],['overkill','Overkill'],['armor','Armatura'],['plates','Piastre'],['tool','Gadget'],['deployable','Piazzabile'],['throwable','Lanciabile'],['role','Ruolo'],['budget','Punti abilità']])review.append(el('dt',name),el('dd',field(k).value||'—'));
+  for(const [k,name] of [['style','Approccio'],['primary','Primaria'],['secondary','Secondaria'],['overkill','Overkill'],['armor','Armatura'],['plates','Piastre'],['tool','Gadget'],['deployable','Piazzabile'],['throwable','Lanciabile'],['role','Ruolo'],['budget','Punti abilità']]){
+   const dd=el('dd',field(k).value||'—');review.append(el('dt',name),dd);
+   if(['primary','secondary','overkill'].includes(k)){
+    const w=findModel(k),picks=editorParts[k]??{}, selected=w?.fixedPerk?[w.fixedPerk]:Object.entries(picks).filter(([g,v])=>(g.startsWith('perk')||g==='ammo')&&w?.choices?.[g]?.includes(v)).map(([,v])=>v);
+    for(const id of selected)dd.append(specialtyBadge(id));
+   }
+  }
  }
 }
 for(const [i,name] of stageNames.entries()){const b=el('button',name);b.type='button';b.onclick=()=>selectStep(i);$('#stepTabs').append(b)}
@@ -164,10 +170,17 @@ function partVisual(group,id,asset){
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',partDrawings[group]??partDrawings.perk1);svg.append(path);box.append(svg);return box;
 }
 const partName=id=>PD3_CATALOG.parts[id]?.it??PD3_CATALOG.parts[id]?.displayName;
+function specialtyBadge(id){
+ const p=PD3_CATALOG.parts[id], row=el('span');row.className='specialty-badge';
+ row.append(partVisual('perk1',id),el('span',partName(id)??'Specialità'));
+ if(p?.perkType)row.title=p.perkType==='equipped'?'Attiva con arma in mano':p.perkType==='persistent'?'Persistente':'Specialità OVERKILL';
+ return row;
+}
+
 function openPart(title,group,ids,picked,choose,vendor=[]){
  $('#pickerTitle').textContent=title;categoriesNode.hidden=true;results.replaceChildren();
  for(const [id,label] of [['','Di serie'],...ids.map(id=>[id,partName(id)])]){
-  const b=el('button');b.type='button';b.className='part-option';b.append(partVisual(group,id),el('span',label));if(vendor.includes(id))b.append(el('small','Venditore'));b.setAttribute('aria-pressed',String(id===picked));b.onclick=()=>{choose(id);dialog.close()};results.append(b)
+  const b=el('button');b.type='button';b.className='part-option';b.append(partVisual(group,id),el('span',label));if(vendor.includes(id))b.append(el('small','Venditore'));if(id&&PD3_CATALOG.parts[id]?.perkType){const k=PD3_CATALOG.parts[id].perkType;b.append(el('small',k==='equipped'?'Con arma in mano':k==='persistent'?'Persistente':'OVERKILL'));}b.setAttribute('aria-pressed',String(id===picked));b.onclick=()=>{choose(id);dialog.close()};results.append(b)
  }
  dialog.showModal();$('#closePicker').focus();
 }
@@ -183,17 +196,21 @@ for(const [k,t] of Object.entries({armor:'Armatura',overkill:'Overkill',tool:'Ga
  const input=field('overkill'), info=el('div');
  info.className='overkill-perks';input.closest('label').nextElementSibling.after(info);
  const paint=()=>{
-  const slots=PD3_CATALOG.overkillPerks?.[input.value]??[];
-  info.replaceChildren();info.hidden=!slots.length;
-  for(const row of slots){
-   const details=el('details');details.append(el('summary','Specialità · Slot '+row.slot));
-   const choices=el('ul');
-   for(const name of row.options)choices.append(el('li',name+' · '+row.access));
-   details.append(choices);info.append(details);
+  const w=findModel('overkill'),groups=Object.entries(w?.choices??{}).filter(([g,ids])=>ids.length&&(g==='ammo'||g.startsWith('perk')));
+  info.replaceChildren();info.hidden=!groups.length; if(!groups.length)return;
+  info.append(el('h4','Specialità OVERKILL'),el('small','Icone illustrative Crew Archive'));
+  for(const [group,ids] of groups){
+   const picks=editorParts.overkill??{},saved=ids.includes(picks[group])?picks[group]:'';
+   const title=group==='ammo'?'Munizioni':'Specialità · Slot '+group.slice(4);
+   const row=el('button');row.type='button';row.className='gear-choice with-part-icon';
+   row.append(partVisual(group,saved),el('small',title),el('strong',partName(saved)??'Di serie'),el('span','›'));
+   row.onclick=()=>openPart(title,group,ids,saved,value=>{const next={...editorParts.overkill};if(value)next[group]=value;else delete next[group];editorParts.overkill=next;dirty=true;paint()});
+   info.append(row);
   }
  };
  input.addEventListener('input',paint);new MutationObserver(paint).observe($('#list'),{childList:true});paint();
 }
+
 for(const title of ['Protezione','Equipaggiamento']){
  const card=[...$('#gear').children].find(x=>x.querySelector('h3').textContent===title);
  const details=card.querySelector('details'), group=details.querySelector('.fields');details.replaceWith(group);
@@ -253,10 +270,10 @@ function installMods(k,details,fieldsBlock){
   if(!w&&!field(k).value){fieldsBlock.hidden=true;controls.append(el('small','Scegli prima un’arma.'))}
   if(w?.iconic){
    controls.append(el('h4','Configurazione originale'));
-   const original=[['sight',w.stats?.sight],['perk1',w.stats?.specialty]].filter(([,v])=>v);
+   const original=[['sight',w.stats?.sight],['perk1',partName(w.fixedPerk)??w.stats?.specialty]].filter(([,v])=>v);
    for(const [group,label] of original){
     const asset=group==='sight'?(w.name==='Demone'?'./gear/optics/viewpoint_optic.webp':w.name==='Promessa di libertà'?'./gear/optics/slate_rds.webp':null):null;
-    const row=el('div');row.className='gear-choice preset-part';row.append(partVisual(group,'',asset),el('small',partLabels[group]),el('strong',label),el('span','🔒'));controls.append(row);
+    const row=el('div');row.className='gear-choice preset-part';row.append(partVisual(group,group==='perk1'?w.fixedPerk:'',asset),el('small',partLabels[group]),el('strong',label),el('span','🔒'));controls.append(row);
    }
    controls.append(el('small',original.length?'Altri componenti del preset non ancora verificati.':'Componenti originali non ancora verificati.'));
    drawStats(w,{});return;
