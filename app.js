@@ -36,14 +36,18 @@ function selectStep(n){
   const review=$('#reviewGear');review.replaceChildren();
   for(const [k,name] of [['style','Approccio'],['primary','Primaria'],['secondary','Secondaria'],['overkill','Overkill'],['armor','Armatura'],['plates','Piastre'],['tool','Gadget'],['deployable','Piazzabile'],['throwable','Lanciabile'],['role','Ruolo'],['budget','Punti abilità']]){
    const dd=el('dd',field(k).value||'—');review.append(el('dt',name),dd);
+   if(k==='plates'){const types=field(k).value.split(' / ').filter(x=>['Resistente','Impatto','Adattiva'].includes(x));if(types.length>1){const bars=el('span');bars.className='review-plates';bars.setAttribute('aria-hidden','true');for(const t of types){const part=el('i');part.dataset.plate=t;bars.append(part)}dd.prepend(bars)}}
    if(['primary','secondary','overkill'].includes(k)){
     const w=findModel(k),picks=editorParts[k]??{}, selected=w?.fixedPerk?[w.fixedPerk]:Object.entries(picks).filter(([g,v])=>(g.startsWith('perk')||g==='ammo')&&w?.choices?.[g]?.includes(v)).map(([,v])=>v);
+    if(w?.img){const row=el('span');row.className='review-weapon-box';const im=el('img');im.src=w.img;im.alt='';im.loading='lazy';row.append(im,el('span',field(k).value));dd.replaceChildren(row)}
     for(const id of selected)dd.append(specialtyBadge(id));
    }
   }
   const prices=Object.fromEntries(['primary','secondary','overkill','armor','plates','tool','deployable','throwable'].map(k=>[k,field(k).value]));
   PD3_BUILD_COSTS.render($('#buildCost'),{...prices,attachments:editorParts},PD3_CATALOG);
  }
+ const panel=step===0?$('#approach'):step===3?$('#review'):$('#gear');
+ if(panel?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.animate([{opacity:.72,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.2,.7,.25,1)'});
 }
 for(const [i,name] of stageNames.entries()){const b=el('button',name);b.type='button';b.onclick=()=>selectStep(i);$('#stepTabs').append(b)}
 for(const [value,brief] of [['Stealth','Senza farti notare'],['Loud','Pronto allo scontro'],['Ibrida','Parti in stealth, pronto al loud']]){
@@ -60,7 +64,11 @@ function show(a,shownStep=0){
 function snapshot(){const saved=readSaved().find(b=>b.id===id);return clean({...saved,id:id??uid(),attachments:editorParts,...Object.fromEntries(fields.filter(k=>field(k)).map(k=>[k,saved&&(k==='budget'||(k==='role'&&saved.skillsVersion==='3'))?saved[k]:field(k).value]))})}
 function list(){const l=$('#list');l.replaceChildren();$('#count').textContent=builds.length;
  if(!builds.length)l.append(el('small','Nessun loadout salvato.'));
- for(const b of builds){const btn=el('button',b.name);btn.className='btnList';btn.setAttribute('aria-current',String(b.id===id));btn.append(el('small',b.style+(b.skillsVersion==='3'?' · '+b.role+' · '+b.skills.reduce((n,s)=>n+s.cost,0)+'./'+b.budget+' pt':'')));btn.onclick=()=>{if(guard()){show(b,3);form.scrollIntoView({block:'nearest'});say('Aperto: '+b.name)}};l.append(btn)}
+ for(const b of builds){const btn=el('button');btn.className='btnList';btn.type='button';btn.dataset.style=b.style;btn.setAttribute('aria-current',String(b.id===id));
+ const thumb=el('span');thumb.className='preset-thumb';const w=weaponCatalog.find(x=>x.name===b.primary&&x.slot==='primary');if(w?.img){const im=el('img');im.src=w.img;im.alt='';im.loading='lazy';thumb.append(im)}else{thumb.textContent='—'}
+ const info=el('span');info.className='preset-info';const text=el('strong',b.name);text.className='preset-name';const meta=el('small');meta.className='preset-meta';const kind=el('span',b.style);kind.className='preset-type';meta.append(kind);
+ if(b.skillsVersion==='3'){const role=el('span',b.role);role.className='preset-role';const pts=el('span',b.skills.reduce((n,s)=>n+s.cost,0)+'./'+b.budget+' pt');pts.className='preset-points';meta.append(role,pts)}
+ info.append(text,meta);btn.append(thumb,info);btn.onclick=()=>{if(guard()){show(b,3);form.scrollIntoView({block:'nearest'});say('Aperto: '+b.name)}};l.append(btn)}
 }
 function openName(mode){
  nameMode=mode; nameEntry.value=mode==='new'?'':field('name').value;budgetEntry.value=mode==='new'?50:field('budget').value;
@@ -329,6 +337,7 @@ if(img.dataset.icon!==asset.img){
 field(k).addEventListener('input',paint);form.addEventListener('change',paint);new MutationObserver(paint).observe($('#list'),{childList:true});paint();
 }
 
+if(matchMedia('(min-width:900px)').matches&&builds.length&&!id)show(builds[0],3);
 }
 if (document.querySelector("#maps")) {
 const maps={

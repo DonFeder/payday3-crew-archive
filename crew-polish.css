@@ -1,0 +1,111 @@
+/* Crew Archive — visual polish only. Skill grid/filter/role layout remains official. */
+:root{--crew-accent:#51e0a5;--crew-ivory:#f4f5ea;--crew-muted:#a7b9b2;--crew-panel:#10211c;--crew-border:#38574d;--crew-shadow:0 16px 38px #0005}
+html{background-color:#080f0c;background-image:radial-gradient(ellipse at 10% 0%,#234a36 0%,#0a1711 31%,transparent 57%),linear-gradient(125deg,#080e0c,#111a15 65%,#090e0c)}
+body:not(:has(.builder)){color:var(--crew-ivory);background-color:transparent}
+body>header{background:linear-gradient(115deg,#13251c 0%,#08120e 70%);border-bottom:1px solid #45735c;box-shadow:0 8px 28px #0005;position:relative;isolation:isolate}
+body>header .wrap{min-height:58px}
+.game-brand{gap:.65rem}.game-brand .tool-mark{font-size:.8rem;letter-spacing:.18em}
+.game-brand img{filter:drop-shadow(0 2px 7px #0007)}
+.hero{position:relative;overflow:hidden;isolation:isolate;margin:0 0 1.1rem;min-height:178px;background:radial-gradient(ellipse at 84% 36%,#4ad19c20 0%,transparent 47%),linear-gradient(118deg,#182e23,#112018 70%,#09160f);border-bottom:1px solid #467a5d;box-shadow:0 15px 45px #0004;padding:1.6rem 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(126deg,transparent 0 49px,#a0f7c407 50px 51px),linear-gradient(90deg,#07110d00,#5fecac09);opacity:.85}
+.hero .wrap{position:relative;display:flex;align-items:center;gap:.8rem;justify-content:space-between}
+.hero-copy{position:relative;z-index:1;min-width:0;padding:.2rem 0}
+.hero .hero-kicker{font:700 .75rem/1.2 ui-monospace,monospace;letter-spacing:.14em;color:#a3eac0;text-transform:uppercase;display:flex;align-items:center;gap:.45rem;margin:0 0 .65rem}
+.hero-kicker:before{content:"";width:8px;height:8px;background:var(--crew-accent);border-radius:50%;box-shadow:0 0 9px #5be6b37a;flex:none}
+.hero .hero-copy h1{font-size:clamp(2.35rem,7.2vw,4.1rem);line-height:.96;letter-spacing:-.06em;margin:0 0 .8rem;text-wrap:balance;color:#f0f5ec;text-shadow:0 3px 24px #0005}
+.hero-copy p.muted{font-size:clamp(.85rem,2.9vw,1.02rem);color:#b8cec0;max-width:27rem;line-height:1.45}
+.hero-mark{z-index:0;display:grid;place-items:center;position:relative;width:clamp(96px,23vw,184px);aspect-ratio:1;flex:none;overflow:hidden;border:1px solid #3b73576b;border-radius:16px;background:linear-gradient(135deg,#1b3d2d,#07130d);box-shadow:0 12px 36px #0007,inset 0 0 24px #37ff9a0a;transform:rotate(-4deg)}
+.hero-mark img{width:95%;height:95%;object-fit:contain;border-radius:12px;filter:drop-shadow(0 6px 10px #0003)}
+.hero-mark::after{content:"";position:absolute;inset:-50% -60%;transform:translateX(-65%) rotate(24deg);background:linear-gradient(90deg,transparent 44%,#dbffe314 50%,transparent 56%);pointer-events:none}
+.card:not(.skill-card),.atlas-sheet,.keypad-card{background:linear-gradient(140deg,#162820,#0d1a15 65%);border:1px solid #3c584b;border-radius:12px;box-shadow:var(--crew-shadow),inset 0 1px #b9ffd10b}
+.archive-panel{padding:.8rem!important}
+.archive-heading{min-height:44px}.archive-heading h2{font-weight:850;letter-spacing:-.02em;font-size:1.07rem!important}
+#count{border:1px solid #81d4a266;background:linear-gradient(#234c38,#102b1d);color:#bdffd3;min-width:2.25rem;box-shadow:0 3px 14px #0003}
+#list{display:grid;gap:.5rem}
+#list .btnList{--build-color:#62d9a6;position:relative;display:grid;grid-template-columns:minmax(64px,27%) minmax(0,1fr);align-items:center;text-align:left;gap:.65rem;min-height:70px;width:100%;padding:.55rem .65rem;margin:0;border-radius:8px;border:1px solid #3b5548;background:linear-gradient(125deg,#1b3127,#111f18 70%);color:#e6f6eb;box-shadow:0 3px 10px #0003;overflow:hidden;transition:border-color .18s,background-color .18s,box-shadow .18s,transform .16s}
+#list .btnList[data-style="Loud"]{--build-color:#e7b16a}
+#list .btnList[data-style="Ibrida"]{--build-color:#96c8ef}
+#list .btnList:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--build-color);opacity:.65;pointer-events:none}
+#list .btnList[aria-current=true]{background:linear-gradient(110deg,#244b35,#162a20 70%);border-color:var(--build-color);box-shadow:0 0 0 1px #8affa31a,0 7px 22px #0005}
+#list .btnList:active{transform:scale(.985)}
+.preset-thumb{display:grid;place-items:center;min-width:0;height:55px;border-radius:7px;background:radial-gradient(ellipse at 45% 55%,#526d5a42,transparent 75%),#0b1712;box-shadow:inset 0 0 0 1px #aecfb315;overflow:hidden}
+.preset-thumb img{width:100%;height:100%;object-fit:contain;padding:.18rem;filter:drop-shadow(0 5px 4px #0008);transition:transform .18s ease-out}
+.preset-info{display:grid;gap:.25rem;min-width:0}
+.preset-name{font-size:.94rem;line-height:1.2;font-weight:850;letter-spacing:.005em;white-space:normal;overflow-wrap:anywhere}
+#list .preset-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem;color:#afc4b7;font-size:.72rem;line-height:1.25;white-space:normal}
+.preset-type{color:var(--build-color);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.065em}
+.preset-role{overflow-wrap:anywhere}.preset-points{font:800 .69rem ui-monospace,monospace;color:#ddf5e0;background:#0b1711;border:1px solid #3c584a;padding:.16rem .28rem;border-radius:4px;white-space:nowrap}
+#editor .guided{padding:clamp(.8rem,2vw,1.15rem);box-shadow:0 20px 60px #0005;border-color:#4a6a56}
+.guided-head{gap:.7rem;padding-bottom:.5rem}
+.guided-head h2{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.4rem,4.5vw,2rem)}
+.guided-head .eyebrow{color:#7cdda4;font-weight:800;font-size:.72rem}
+.guided-head button,.wizard-nav button{border-radius:7px}
+.wizard-steps{gap:.4rem}.wizard-steps button{border-radius:6px;background:#0d1b14;border-color:#334e40;font-weight:700;transition:color .18s,background .18s,border-color .18s}
+.wizard-steps [aria-current=step]{background:linear-gradient(#24613e,#183e2a);border-color:#7de7ad;box-shadow:0 4px 12px #06110a55}
+.wizard-panel>h3{font-size:1.1rem;letter-spacing:-.015em;margin-top:.7rem}
+#reviewGear{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:0;margin:.6rem 0 1rem;border:1px solid #3c584a;border-radius:9px;overflow:hidden}
+#reviewGear>dt,#reviewGear>dd{padding:.55rem .6rem;border-bottom:1px solid #294337;background:#101f18;min-width:0;font-size:.86rem}
+#reviewGear>dt:nth-of-type(even),#reviewGear>dd:nth-of-type(even){background:#14271d}
+#reviewGear>dt{color:#b4cbbd;display:flex;align-items:center;font-weight:650}#reviewGear>dd{font-weight:750;color:#edf5ec}
+.review-weapon-box{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:.42rem;font-size:.86rem;line-height:1.2;min-width:0}
+.review-weapon-box img{width:100%;height:42px;object-fit:contain;filter:drop-shadow(0 3px 3px #0008);border-radius:5px;background:#0b1712}
+.review-weapon-box span{overflow-wrap:anywhere}
+.gear-card{border-radius:10px!important}.gear-card .weapon,.weapon{border-radius:9px;background:radial-gradient(ellipse at 45% 50%,#41674b60,transparent 78%),repeating-linear-gradient(0deg,transparent 0 17px,#76aa8310 18px),#0c1712;box-shadow:inset 0 1px #93d1a721}
+.weapon .gear-render{filter:drop-shadow(0 6px 5px #0008);transition:transform .2s ease}
+.weapon-select,.loadout-action{border-radius:7px;background:linear-gradient(#1c3827,#142b1e);border-color:#5d9570}
+.approach-picker button{border-radius:9px!important;box-shadow:inset 0 1px #b7f6cc0c;transition:border-color .18s,transform .15s,background .18s}
+.primary{background:linear-gradient(115deg,#76e9ac,#45d194);color:#0b2515;border-color:#80eab1;box-shadow:0 5px 18px #20cc7330;font-weight:850}
+.primary:active{transform:scale(.99)}
+#weaponPicker,#nameDialog{border-radius:12px!important;box-shadow:0 30px 90px #000c;border-color:#5b9772;background:linear-gradient(155deg,#182e22,#101b15)}
+.picker-grid button{background:linear-gradient(145deg,#223c2b,#11241a);border-radius:8px;border-color:#395747;transition:transform .15s,border-color .2s}
+.picker-grid button[aria-pressed=true]{border-color:#67eeb0}
+.build-cost{background:linear-gradient(140deg,#1b3728,#111e17 70%);border-radius:10px;border-color:#589775;box-shadow:inset 0 1px #91f4b719,0 9px 22px #0004}
+.cost-totals .cost-amount{box-shadow:inset 0 1px #d0f8d90e;border-radius:8px}
+nav.bottomnav{background:linear-gradient(170deg,#173124,#091612 72%);border-radius:13px 13px 0 0;border-color:#476451;box-shadow:0 -9px 35px #0007}
+nav.bottomnav>a[aria-current=page]>.nav-indicator{border-radius:7px;background:linear-gradient(170deg,#2b6844,#142b1e);box-shadow:0 4px 12px #0005}
+nav.bottomnav>a svg{transition:transform .17s ease-out}
+nav.bottomnav>a:active svg{transform:scale(.84)}
+.atlas-intro{background:linear-gradient(105deg,#244c32b0,#101e166e);padding:1rem 1.1rem!important;border-radius:0 11px 11px 0;box-shadow:var(--crew-shadow)}
+.atlas-tile{border-radius:9px;border-color:#3c5849;background:linear-gradient(110deg,#1a3023,#101e16);box-shadow:0 5px 14px #0003;transition:background .2s,border-color .2s,transform .15s}
+.atlas-tile:active{transform:scale(.986)}
+.atlas input,.atlas select{border-radius:8px}
+.keypad-card{box-shadow:0 22px 65px #0006;border-radius:14px}
+.keypad-card .dial button{border-radius:8px;background:linear-gradient(145deg,#2b4d35,#152a1c);border:1px solid #466c50;box-shadow:0 3px 0 #0b170f,0 5px 15px #0006;transition:transform .12s,box-shadow .12s,background .15s}
+.keypad-card .dial button:active{transform:translateY(3px);box-shadow:none}
+.keypad-card .dial button[aria-pressed=true]{background:linear-gradient(#b2facb,#70d792);box-shadow:0 0 12px #54e79f55;color:#0c1a10}
+.code-grid button{border-radius:7px;transition:transform .14s,background .16s}
+.code-grid button:active{transform:scale(.96)}
+/* Skills: only paint, no changes to official role/category/skill geometry, controls, or ordering. */
+.builder .loadoutbar,.builder .sidebar>section,.builder .panel{box-shadow:0 8px 22px #0004}
+.builder .role,.builder .skill-card{transition:box-shadow .18s,border-color .18s,background-color .18s}
+.builder .role[aria-pressed=true],.builder .skill-card.selected{box-shadow:inset 0 0 0 1px #9ef2bc24,0 2px 11px #0003}
+@media(hover:hover){
+ #list .btnList:hover{border-color:var(--build-color);box-shadow:0 8px 26px #0006;transform:translateY(-1px)}
+ #list .btnList:hover .preset-thumb img,.weapon:hover .gear-render{transform:scale(1.06)}
+ .atlas-tile:hover{transform:translateY(-1px)}
+ .picker-grid button:hover{border-color:#81dba6;transform:translateY(-1px)}
+ nav.bottomnav>a:hover svg{transform:translateY(-2px)}
+}
+@media(max-width:560px){
+ .hero{padding:1.25rem 0;min-height:145px}.hero .wrap{gap:.5rem}
+ .hero .hero-copy h1{font-size:clamp(2rem,7.4vw,2.8rem)}
+ .hero-mark{width:clamp(90px,24vw,125px);border-radius:12px}
+ .hero-copy p.muted{max-width:18rem}.hero .hero-kicker{margin-bottom:.5rem;font-size:.68rem}
+ #list .btnList{grid-template-columns:83px minmax(0,1fr);min-height:68px}
+ .preset-thumb{height:52px}.preset-name{font-size:.9rem}
+ #reviewGear>dt,#reviewGear>dd{padding:.45rem .5rem;font-size:.82rem}
+ .review-weapon-box{grid-template-columns:48px minmax(0,1fr);font-size:.78rem}
+ .review-weapon-box img{height:34px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .hero-mark::after{animation:crew-sweep 1.25s .12s ease-out both}
+ @keyframes crew-sweep{from{transform:translateX(-65%) rotate(24deg)}to{transform:translateX(65%) rotate(24deg)}}
+}
+@media(prefers-reduced-motion:reduce){.hero-mark::after{animation:none}.preset-thumb img,.btnList,.weapon .gear-render,.atlas-tile,.picker-grid button,nav.bottomnav>a svg{transition:none!important}}
+.review-plates{display:flex;gap:4px;margin:0 0 .35rem}
+.review-plates i{width:clamp(14px,4vw,24px);height:6px;border-radius:2px;background:#8cab92;box-shadow:0 1px 7px #0008}
+.review-plates i[data-plate="Resistente"]{background:#65b7f6}
+.review-plates i[data-plate="Impatto"]{background:#d8e666}
+.review-plates i[data-plate="Adattiva"]{background:#d3aa68}
+@media(min-width:900px){.new-build-bar{position:static!important;width:min(1120px,calc(100% - 32px))!important;display:flex;justify-content:flex-start;padding:0 0 1rem!important}.new-build-bar .new-build{max-width:330px}}
+@media(max-width:899px){body:has(#editor:not([hidden])) .new-build-bar{position:static!important;width:calc(100% - 30px)!important;margin:1rem auto 0;padding:.15rem 0!important}}

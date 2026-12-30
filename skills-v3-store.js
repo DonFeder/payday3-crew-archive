@@ -11,6 +11,7 @@
   const FIFTY_BACKUP = 'pd3-presets-before-50-2026-12-30';
   const SNIPER_MARK = 'pd3-sniper-2026-12-30';
   const CATALOG_MARK = 'pd3-cost-fix-2026-12-30';
+  const PLATES_MARK = 'pd3-mercenary-mix-2026-12-30';
   const CATALOG_BACKUP = 'pd3-before-cost-fix-2026-12-30';
   const additions = {"FULL STEALTH": ["utility-belt", "pied-piper"], "STANDARD STEALTH": ["utility-belt", "pied-piper"], "FULL LOUD": ["breaking-point"], "STANDARD LOUD": ["breaking-point"], "Soma": ["stockpile-bags-plus"], "STANDARD SOMA": ["stockpile-bags-plus"]};
   const PERK_MARK = "pd3-specialties-2026-12-30";
@@ -192,6 +193,11 @@
       });
       if(backups.length){if(!storage.getItem(CATALOG_BACKUP))storage.setItem(CATALOG_BACKUP,JSON.stringify(backups));storage.setItem(KEY,JSON.stringify(next));}
       storage.setItem(CATALOG_MARK,'1');builds=next;
+    }
+    if(!storage.getItem(PLATES_MARK)){
+      const next=builds.map(b=>['FULL LOUD','STANDARD LOUD'].includes(b.name)&&b.armor==='Armatura da mercenario'&&b.plates==='4 × Impatto'?{...b,plates:'Resistente / Impatto / Resistente / Impatto'}:b);
+      if(next.some((b,i)=>b!==builds[i])){storage.setItem('pd3-before-mercenary-mix-2026-12-30',JSON.stringify(builds.filter((b,i)=>b!==next[i])));storage.setItem(KEY,JSON.stringify(next))}
+      storage.setItem(PLATES_MARK,'1');builds=next;
     }
     return builds;
   }
