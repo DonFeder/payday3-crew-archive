@@ -8,7 +8,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Adrenaline Junkie",
    "category": "Astuzia",
    "cost": 1,
-   "icon": "/skills-v3/icons/adrenaline-junkie.svg",
+   "icon": "./skills-v3/icons/adrenaline-junkie.svg",
    "requirement": "C:25 loose valuables in completed heists",
    "tags": [],
    "effect": "A salute piena e senza adrenalina, avvicinati senza maschera a un civile (entro 1 m) per ottenere 20 adrenalina."
@@ -19,7 +19,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Crowd Control",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/crowd-control.svg",
+   "icon": "./skills-v3/icons/crowd-control.svg",
    "requirement": "C:30 enemies affected by flashbangs",
    "tags": [
     "Flashbang Grenade"
@@ -32,7 +32,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Negoziatore rapido",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/fast-negotiator.svg",
+   "icon": "./skills-v3/icons/fast-negotiator.svg",
    "requirement": "C:7 civilians zip-tied",
    "tags": [],
    "effect": "Lega e scambia gli ostaggi con una velocità aumentata del 75%."
@@ -43,7 +43,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Flash Mob",
    "category": "Astuzia",
    "cost": 1,
-   "icon": "/skills-v3/icons/flash-mob.svg",
+   "icon": "./skills-v3/icons/flash-mob.svg",
    "requirement": "C:15 enemies affected by flashbangs",
    "tags": [
     "Flashbang Grenade"
@@ -56,7 +56,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Human Resources",
    "category": "Astuzia",
    "cost": 1,
-   "icon": "/skills-v3/icons/human-resources.svg",
+   "icon": "./skills-v3/icons/human-resources.svg",
    "requirement": "C:14 civilians zip-tied",
    "tags": [],
    "effect": "I lanciabili non hanno effetto sui civili."
@@ -67,7 +67,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Omnidirectional",
    "category": "Arsenale",
    "cost": 1,
-   "icon": "/skills-v3/icons/omnidirectional.svg",
+   "icon": "./skills-v3/icons/omnidirectional.svg",
    "requirement": "C:30 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -80,7 +80,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Pied Piper",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/pied-piper.svg",
+   "icon": "./skills-v3/icons/pied-piper.svg",
    "requirement": "C:26 civilians zip-tied",
    "tags": [],
    "effect": "Puoi far seguire fino a cinque ostaggi contemporaneamente."
@@ -91,7 +91,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Rovistamento",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/scavenger.svg",
+   "icon": "./skills-v3/icons/scavenger.svg",
    "requirement": "I20",
    "tags": [],
    "effect": "Ogni raccolta di munizioni ha il 3% di probabilità di restituire un lanciabile."
@@ -102,7 +102,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta borsoni",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/stockpile-bags.svg",
+   "icon": "./skills-v3/icons/stockpile-bags.svg",
    "requirement": "I10",
    "tags": [],
    "effect": "Aumenta di una carica la capacità di ciascun borsone piazzabile."
@@ -113,7 +113,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta strumenti",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/stockpile-tool.svg",
+   "icon": "./skills-v3/icons/stockpile-tool.svg",
    "requirement": "I30",
    "tags": [],
    "effect": "Puoi portare uno strumento aggiuntivo."
@@ -124,7 +124,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Braccia forzute",
    "category": "Logistica",
    "cost": 1,
-   "icon": "/skills-v3/icons/strong-armed.svg",
+   "icon": "./skills-v3/icons/strong-armed.svg",
    "requirement": "I20",
    "tags": [],
    "effect": "Attenua il rallentamento provocato da sacchi e oggetti pesanti."
@@ -135,7 +135,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Al di sopra di ogni sospetto",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/above-suspicion.svg",
+   "icon": "./skills-v3/icons/above-suspicion.svg",
    "requirement": "I80",
    "tags": [],
    "effect": "Senza maschera, le azioni illegali non sono rilevate dai dipendenti."
@@ -146,7 +146,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Adrenaline Sprint",
    "category": "Sopravvivenza",
    "cost": 2,
-   "icon": "/skills-v3/icons/adrenaline-sprint.svg",
+   "icon": "./skills-v3/icons/adrenaline-sprint.svg",
    "requirement": "C:3 stealth heists completed",
    "tags": [],
    "effect": "Con adrenalina e senza maschera ti muovi più velocemente."
@@ -157,7 +157,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Artificial Ally",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/artificial-ally.svg",
+   "icon": "./skills-v3/icons/artificial-ally.svg",
    "requirement": "C:275 police ammo pickups",
    "tags": [
     "Sentry Turret"
@@ -170,7 +170,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Discrezione",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/blend-in.svg",
+   "icon": "./skills-v3/icons/blend-in.svg",
    "requirement": "I20",
    "tags": [],
    "effect": "Nelle aree protette, senza maschera, i dipendenti ti rilevano il 35% più lentamente."
@@ -181,7 +181,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Bullseye",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/bullseye.svg",
+   "icon": "./skills-v3/icons/bullseye.svg",
    "requirement": "C:15 revolver kills",
    "tags": [
     "Revolver",
@@ -195,7 +195,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Calling Shotgun",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/calling-shotgun.svg",
+   "icon": "./skills-v3/icons/calling-shotgun.svg",
    "requirement": "C:80 shotgun kills",
    "tags": [
     "Shotgun",
@@ -209,7 +209,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Trasporto occultato",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/concealed-carry.svg",
+   "icon": "./skills-v3/icons/concealed-carry.svg",
    "requirement": "C:4 stealth heists completed",
    "tags": [],
    "effect": "Permette l'uso di lanciabili senza maschera; rimane un'azione illegale."
@@ -220,7 +220,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Consumismo",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/consummerism.svg",
+   "icon": "./skills-v3/icons/consummerism.svg",
    "requirement": "I80",
    "tags": [],
    "effect": "Porta tre consumabili in più."
@@ -231,7 +231,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Electric Tenderizer",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/electric-tenderizer.svg",
+   "icon": "./skills-v3/icons/electric-tenderizer.svg",
    "requirement": "C:30 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -244,7 +244,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Electrical Interference",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/electrical-interference.svg",
+   "icon": "./skills-v3/icons/electrical-interference.svg",
    "requirement": "C:3 Zapper batteries destroyed",
    "tags": [
     "ECM Jammer"
@@ -257,7 +257,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Permesso di accesso",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/hall-pass.svg",
+   "icon": "./skills-v3/icons/hall-pass.svg",
    "requirement": "I70",
    "tags": [],
    "effect": "Senza maschera, le telecamere non rilevano le tue azioni illegali."
@@ -268,7 +268,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Protezione cranica",
    "category": "Sopravvivenza",
    "cost": 2,
-   "icon": "/skills-v3/icons/head-guard.svg",
+   "icon": "./skills-v3/icons/head-guard.svg",
    "requirement": "I20",
    "tags": [],
    "effect": "Le eliminazioni con colpo alla testa accorciano di 0,5 s il recupero dell'armatura."
@@ -279,7 +279,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Heavy Smoker",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/heavy-smoker.svg",
+   "icon": "./skills-v3/icons/heavy-smoker.svg",
    "requirement": "C:95 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -292,7 +292,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Highly Conductive",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/highly-conductive.svg",
+   "icon": "./skills-v3/icons/highly-conductive.svg",
    "requirement": "C:30 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -305,7 +305,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Knife Expert",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/knife-expert.svg",
+   "icon": "./skills-v3/icons/knife-expert.svg",
    "requirement": "C:4 throwing knife kills",
    "tags": [
     "Throwing Knife"
@@ -318,7 +318,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Long Barrel",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/long-barrel.svg",
+   "icon": "./skills-v3/icons/long-barrel.svg",
    "requirement": "C:40 Close Quarters weapon kills",
    "tags": [
     "Revolver",
@@ -332,7 +332,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "In piena vista",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/plain-sight.svg",
+   "icon": "./skills-v3/icons/plain-sight.svg",
    "requirement": "I10",
    "tags": [],
    "effect": "Nelle aree private le telecamere ti rilevano il 35% più lentamente senza maschera."
@@ -343,7 +343,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Premium Bag",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/premium-bag.svg",
+   "icon": "./skills-v3/icons/premium-bag.svg",
    "requirement": "C:7 ammo bags deployed",
    "tags": [
     "Ammo Bag"
@@ -356,7 +356,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Prison Shiv",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/prison-shiv.svg",
+   "icon": "./skills-v3/icons/prison-shiv.svg",
    "requirement": "C:550 police ammo pickups",
    "tags": [
     "Throwing Knife"
@@ -369,7 +369,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Volume al massimo",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/pump-the-jam.svg",
+   "icon": "./skills-v3/icons/pump-the-jam.svg",
    "requirement": "C:4 ECM jammers placed",
    "tags": [
     "ECM Jammer"
@@ -382,7 +382,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Quick Chamber",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/quick-chamber.svg",
+   "icon": "./skills-v3/icons/quick-chamber.svg",
    "requirement": "C:30 shotgun kills",
    "tags": [
     "Shotgun",
@@ -396,7 +396,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Rapid Reload",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/rapid-reload.svg",
+   "icon": "./skills-v3/icons/rapid-reload.svg",
    "requirement": "C:40 Versatile weapon kills",
    "tags": [
     "LMG",
@@ -410,7 +410,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Renewable Energy",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/renewable-energy.svg",
+   "icon": "./skills-v3/icons/renewable-energy.svg",
    "requirement": "C:2 Zapper batteries destroyed",
    "tags": [
     "Shock Grenade"
@@ -423,7 +423,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Repair Job",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/repair-job.svg",
+   "icon": "./skills-v3/icons/repair-job.svg",
    "requirement": "C:85 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -436,7 +436,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Spatial Awareness",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/spatial-awareness.svg",
+   "icon": "./skills-v3/icons/spatial-awareness.svg",
    "requirement": "C:45 assault rifle kills",
    "tags": [
     "Assault Rifle",
@@ -450,7 +450,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Spotlight",
    "category": "Astuzia",
    "cost": 2,
-   "icon": "/skills-v3/icons/spotlight.svg",
+   "icon": "./skills-v3/icons/spotlight.svg",
    "requirement": "C:65 enemies affected by flashbangs",
    "tags": [
     "Flashbang Grenade"
@@ -463,7 +463,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Spray Control",
    "category": "Potenza di fuoco",
    "cost": 2,
-   "icon": "/skills-v3/icons/spray-control.svg",
+   "icon": "./skills-v3/icons/spray-control.svg",
    "requirement": "C:45 hip-fire kills with Wild weapons",
    "tags": [
     "SMG",
@@ -477,7 +477,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta oggetti piazzabili",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/stockpile-deployables.svg",
+   "icon": "./skills-v3/icons/stockpile-deployables.svg",
    "requirement": "I50",
    "tags": [],
    "effect": "Puoi portare un piazzabile in più."
@@ -488,7 +488,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cinturone multiuso",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/utility-belt.svg",
+   "icon": "./skills-v3/icons/utility-belt.svg",
    "requirement": "I30",
    "tags": [],
    "effect": "Puoi portare un lanciabile aggiuntivo."
@@ -499,7 +499,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta armi",
    "category": "Logistica",
    "cost": 2,
-   "icon": "/skills-v3/icons/stockpile-weapons.svg",
+   "icon": "./skills-v3/icons/stockpile-weapons.svg",
    "requirement": "I30",
    "tags": [],
    "effect": "Riserva di munizioni delle armi aumentata del 25%."
@@ -510,7 +510,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Stunned",
    "category": "Arsenale",
    "cost": 2,
-   "icon": "/skills-v3/icons/stunned.svg",
+   "icon": "./skills-v3/icons/stunned.svg",
    "requirement": "C:9 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -523,7 +523,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Armor Shredder",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/armor-shredder.svg",
+   "icon": "./skills-v3/icons/armor-shredder.svg",
    "requirement": "C:50 SMG kills",
    "tags": [
     "SMG",
@@ -537,7 +537,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Armor-Piercing",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/armor-piercing.svg",
+   "icon": "./skills-v3/icons/armor-piercing.svg",
    "requirement": "C:190 Precision weapon headshot kills",
    "tags": [
     "Shotgun",
@@ -551,7 +551,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Bastione",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/bastion.svg",
+   "icon": "./skills-v3/icons/bastion.svg",
    "requirement": "I30",
    "tags": [],
    "effect": "Blocca automaticamente i colpi in mischia e le cariche del Dozer; niente rallentamento dal gas del Nader."
@@ -562,7 +562,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Bestia da soma",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/beast-of-burden.svg",
+   "icon": "./skills-v3/icons/beast-of-burden.svg",
    "requirement": "I70",
    "tags": [],
    "effect": "Elimina la penalità di movimento per due sacchi trasportati, ma non quella specifica dei sacchi pesanti."
@@ -573,7 +573,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Brain Fog",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/brain-fog.svg",
+   "icon": "./skills-v3/icons/brain-fog.svg",
    "requirement": "C:50 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -586,7 +586,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Breaking Point",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/breaking-point.svg",
+   "icon": "./skills-v3/icons/breaking-point.svg",
    "requirement": "C:6 kills with last round of Brutal weapon",
    "tags": [
     "Assault Rifle",
@@ -600,7 +600,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Catapulta",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/catapult.svg",
+   "icon": "./skills-v3/icons/catapult.svg",
    "requirement": "I40",
    "tags": [],
    "effect": "I sacchi possono essere lanciati il 30% più lontano."
@@ -611,7 +611,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cluster Bomb",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/cluster-bomb.svg",
+   "icon": "./skills-v3/icons/cluster-bomb.svg",
    "requirement": "C:3 single-grenade quadruple kills",
    "tags": [
     "Frag Grenade"
@@ -624,7 +624,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cracked",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/cracked.svg",
+   "icon": "./skills-v3/icons/cracked.svg",
    "requirement": "C:145 SMG kills",
    "tags": [
     "SMG",
@@ -638,7 +638,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Deadly Precision",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/deadly-precision.svg",
+   "icon": "./skills-v3/icons/deadly-precision.svg",
    "requirement": "C:95 Precision weapon headshot kills",
    "tags": [
     "Marksman",
@@ -652,7 +652,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Doctor's Orders",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/doctors-orders.svg",
+   "icon": "./skills-v3/icons/doctors-orders.svg",
    "requirement": "I10",
    "tags": [],
    "effect": "Rianimi i compagni il 50% più rapidamente."
@@ -663,7 +663,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Dirottamento di droni",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/drone-hijack.svg",
+   "icon": "./skills-v3/icons/drone-hijack.svg",
    "requirement": "C:15 devices hacked",
    "tags": [],
    "effect": "Ottieni 1 Runtime; usane uno per hackerare un drone per 15 s (stealth: inattivo; loud: alleato). Il Runtime torna alla scadenza."
@@ -674,7 +674,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Protezione extra",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/extra-protection.svg",
+   "icon": "./skills-v3/icons/extra-protection.svg",
    "requirement": "I50",
    "tags": [],
    "effect": "Le piastre subiscono il 10% di danno in meno."
@@ -685,7 +685,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Fan Throw",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/fan-throw.svg",
+   "icon": "./skills-v3/icons/fan-throw.svg",
    "requirement": "C:10 throwing knife kills",
    "tags": [
     "Throwing Knife"
@@ -698,7 +698,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Flow State",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/flow-state.svg",
+   "icon": "./skills-v3/icons/flow-state.svg",
    "requirement": "C:3 kills while sliding",
    "tags": [],
    "effect": "Subire danno non ambientale accumula +5% di schivata fino alla prossima schivata riuscita."
@@ -709,7 +709,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Focus Fire",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/focus-fire.svg",
+   "icon": "./skills-v3/icons/focus-fire.svg",
    "requirement": "C:60 LMG kills",
    "tags": [
     "LMG",
@@ -723,7 +723,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Prode",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/fortitude.svg",
+   "icon": "./skills-v3/icons/fortitude.svg",
    "requirement": "I100",
    "tags": [],
    "effect": "Ottieni una caduta aggiuntiva e il 50% di durata in più a terra."
@@ -734,7 +734,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Ritiro dal mercato",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/full-recall.svg",
+   "icon": "./skills-v3/icons/full-recall.svg",
    "requirement": "I60",
    "tags": [],
    "effect": "Recupera i gadget piazzati; quelli consumabili solo se non utilizzati."
@@ -745,7 +745,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Fully Stocked",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/fully-stocked.svg",
+   "icon": "./skills-v3/icons/fully-stocked.svg",
    "requirement": "I90",
    "tags": [
     "Ammo Bag"
@@ -758,7 +758,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Hanging On",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/hanging-on.svg",
+   "icon": "./skills-v3/icons/hanging-on.svg",
    "requirement": "C:15 enemies marked",
    "tags": [],
    "effect": "Con al massimo una piastra, eliminare un nemico marcato cura 5 HP (20 sotto il 75% di vita); a piena salute dà adrenalina."
@@ -769,7 +769,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Heavy Caliber",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/high-caliber.svg",
+   "icon": "./skills-v3/icons/high-caliber.svg",
    "requirement": "C:230 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -782,7 +782,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Alto potenziale esplosivo",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/high-explosive.svg",
+   "icon": "./skills-v3/icons/high-explosive.svg",
    "requirement": "I70",
    "tags": [],
    "effect": "Raggio esplosivo dei lanciabili aumentato del 30%."
@@ -793,7 +793,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "High Marks",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/high-marks.svg",
+   "icon": "./skills-v3/icons/high-marks.svg",
    "requirement": "C:30 enemies marked",
    "tags": [],
    "effect": "Per ciascun nemico marcato entro 10 m, la squadra riceve il 4% di danni in meno, fino a 40%."
@@ -804,7 +804,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Hold Your Ground",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/hold-your-ground.svg",
+   "icon": "./skills-v3/icons/hold-your-ground.svg",
    "requirement": "C:3 heists with 3 assaults survived",
    "tags": [],
    "effect": "Stare fermi per 2 s aumenta la probabilità di schivata del 20%."
@@ -815,7 +815,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Human Shield",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/human-shield.svg",
+   "icon": "./skills-v3/icons/human-shield.svg",
    "requirement": "C:3 kills while holding a human shield",
    "tags": [],
    "effect": "Quando usi uno scudo umano, subisci il 40% di danni in meno."
@@ -826,7 +826,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Infiltrato",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/infiltrator.svg",
+   "icon": "./skills-v3/icons/infiltrator.svg",
    "requirement": "C:20 detecting guards killed",
    "tags": [],
    "effect": "Quando una guardia inizia a rilevarti, corri il 10% più velocemente."
@@ -837,7 +837,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Operazione interna",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/inside-job.svg",
+   "icon": "./skills-v3/icons/inside-job.svg",
    "requirement": "C:85 locks picked",
    "tags": [],
    "effect": "Scassinare, eliminare con un coltello o raccogliere denaro rinnova un bonus di corsa del 10% per 20 s."
@@ -848,7 +848,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Laceration",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/laceration.svg",
+   "icon": "./skills-v3/icons/laceration.svg",
    "requirement": "C:20 throwing knife kills",
    "tags": [
     "Throwing Knife"
@@ -861,7 +861,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scassinamento",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/lockpick.svg",
+   "icon": "./skills-v3/icons/lockpick.svg",
    "requirement": "I50",
    "tags": [],
    "effect": "Gli input riusciti durante lo scassinamento aggiungono il 50% di progresso in più."
@@ -872,7 +872,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Mad Bomber",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/mad-bomber.svg",
+   "icon": "./skills-v3/icons/mad-bomber.svg",
    "requirement": "C:25 frag grenade kills",
    "tags": [
     "Frag Grenade"
@@ -885,7 +885,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Magnetic Charm",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/magnetic-charm.svg",
+   "icon": "./skills-v3/icons/magnetic-charm.svg",
    "requirement": "C:15 hostages traded",
    "tags": [],
    "effect": "Ogni guardia, dipendente o agente scambiato vale un ostaggio aggiuntivo."
@@ -896,7 +896,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Marked for Death",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/marked-for-death.svg",
+   "icon": "./skills-v3/icons/marked-for-death.svg",
    "requirement": "C:3 special enemies marked",
    "tags": [],
    "effect": "Quando un nemico ti atterra o disabilita, viene marcato insieme a un massimo di cinque nemici entro 5 m."
@@ -907,7 +907,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Marked for Execution",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/marked.svg",
+   "icon": "./skills-v3/icons/marked.svg",
    "requirement": "C:135 assault rifle kills",
    "tags": [
     "Assault Rifle",
@@ -921,7 +921,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Miracle Worker",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/miracle-worker.svg",
+   "icon": "./skills-v3/icons/miracle-worker.svg",
    "requirement": "C:7 medic bags deployed",
    "tags": [
     "Medic Bag"
@@ -934,7 +934,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Munitions Expert",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/munitions-expert.svg",
+   "icon": "./skills-v3/icons/munitions-expert.svg",
    "requirement": "I60",
    "tags": [
     "Ammo Bag"
@@ -947,7 +947,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "On The Run",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/on-the-run.svg",
+   "icon": "./skills-v3/icons/on-the-run.svg",
    "requirement": "C:4 doors entered at a sprint",
    "tags": [],
    "effect": "Durante corsa o scivolata e nei 2 s successivi ottieni il 15% di schivata in più."
@@ -958,7 +958,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Microfono acceso",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/open-mic.svg",
+   "icon": "./skills-v3/icons/open-mic.svg",
    "requirement": "I40",
    "tags": [],
    "effect": "Rispondi alle radio il 50% più rapidamente."
@@ -969,7 +969,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Overcooked",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/overcooked.svg",
+   "icon": "./skills-v3/icons/overcooked.svg",
    "requirement": "C:10 frag grenade kills",
    "tags": [],
    "effect": "Gli esplosivi interessati detonano al contatto invece che dopo il conto alla rovescia."
@@ -980,7 +980,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Pain Tolerance",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/pain-tolerance.svg",
+   "icon": "./skills-v3/icons/pain-tolerance.svg",
    "requirement": "C:4 heists without entering custody",
    "tags": [],
    "effect": "Il danno assorbito dall'adrenalina è ridotto del 10%."
@@ -991,7 +991,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Playback",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/playback.svg",
+   "icon": "./skills-v3/icons/playback.svg",
    "requirement": "C:4 cameras hacked",
    "tags": [],
    "effect": "Ottieni 1 Runtime; spendine uno per mettere in loop una telecamera hackerata. Il Runtime torna se la telecamera viene distrutta."
@@ -1002,7 +1002,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Poisonous Gas",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/poisonous-gas.svg",
+   "icon": "./skills-v3/icons/poisonous-gas.svg",
    "requirement": "C:325 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -1015,7 +1015,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Power Recycle",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/power-recycle.svg",
+   "icon": "./skills-v3/icons/power-recycle.svg",
    "requirement": "C:10 ECM jammers placed",
    "tags": [
     "ECM Jammer"
@@ -1028,7 +1028,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Quick Draw",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/quick-draw.svg",
+   "icon": "./skills-v3/icons/quick-draw.svg",
    "requirement": "I40",
    "tags": [],
    "effect": "Cambi arma più velocemente."
@@ -1039,7 +1039,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Rapid Response",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/rapid-response.svg",
+   "icon": "./skills-v3/icons/rapid-response.svg",
    "requirement": "C:3 teammates revived",
    "tags": [],
    "effect": "A piena salute, denaro, takedown, eliminazioni col coltello, rianimazioni o utilizzo del tuo borsone medico da parte di un compagno danno 25 adrenalina."
@@ -1050,7 +1050,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scar Tissue",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/scar-tissue.svg",
+   "icon": "./skills-v3/icons/scar-tissue.svg",
    "requirement": "I40",
    "tags": [],
    "effect": "La salute massima aumenta di 40 per ogni volta che sei stato atterrato."
@@ -1061,7 +1061,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scare Tactics",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/scare-tactics.svg",
+   "icon": "./skills-v3/icons/scare-tactics.svg",
    "requirement": "C:3 headshot kills while holding a human shield",
    "tags": [],
    "effect": "Puoi indurre guardie e SWAT vicini ad arrendersi; il danno o perdere il contatto visivo annulla la resa. Al massimo uno SWAT ostaggio."
@@ -1072,7 +1072,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Antintrusione",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/security-expert.svg",
+   "icon": "./skills-v3/icons/security-expert.svg",
    "requirement": "C:3 enemies marked through a camera",
    "tags": [],
    "effect": "Con un Runtime una telecamera hackerata marca automaticamente i bersagli; la marcatura dura 12 s dopo l'uscita dalla visuale."
@@ -1083,7 +1083,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Sentry Operator",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/sentry-operator.svg",
+   "icon": "./skills-v3/icons/sentry-operator.svg",
    "requirement": "C:130 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -1096,7 +1096,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Shields Up",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/shields-up.svg",
+   "icon": "./skills-v3/icons/shields-up.svg",
    "requirement": "C:185 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -1109,7 +1109,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Shine On",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/shine-on.svg",
+   "icon": "./skills-v3/icons/shine-on.svg",
    "requirement": "C:110 enemies affected by flashbangs",
    "tags": [
     "Flashbang Grenade"
@@ -1122,7 +1122,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Shock Factor",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/shock-factor.svg",
+   "icon": "./skills-v3/icons/shock-factor.svg",
    "requirement": "C:25 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -1135,7 +1135,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cattura del segnale",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/signal-catch.svg",
+   "icon": "./skills-v3/icons/signal-catch.svg",
    "requirement": "C:10 guards marked",
    "tags": [],
    "effect": "Puoi rispondere alle radio a distanza se vedi il corpo della guardia."
@@ -1146,7 +1146,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scivolata",
    "category": "Astuzia",
    "cost": 3,
-   "icon": "/skills-v3/icons/slippery.svg",
+   "icon": "./skills-v3/icons/slippery.svg",
    "requirement": "C:40 locks picked",
    "tags": [],
    "effect": "Se una guardia ti ammanetta, puoi liberarti scassinando."
@@ -1157,7 +1157,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Smoke Assassin",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/smoke-assassin.svg",
+   "icon": "./skills-v3/icons/smoke-assassin.svg",
    "requirement": "C:500 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -1170,7 +1170,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Softened Up",
    "category": "Arsenale",
    "cost": 3,
-   "icon": "/skills-v3/icons/burn-damage.svg",
+   "icon": "./skills-v3/icons/burn-damage.svg",
    "requirement": "C:50 frag grenade kills",
    "tags": [
     "Frag Grenade",
@@ -1184,7 +1184,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Caricatore rapido",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/speedloader.svg",
+   "icon": "./skills-v3/icons/speedloader.svg",
    "requirement": "I50",
    "tags": [],
    "effect": "Ogni proiettile o pallino a segno velocizza la prossima ricarica dell'1%, fino al 70%. Il bonus si azzera ricaricando."
@@ -1195,7 +1195,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Spoils of War",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/spoils-of-war.svg",
+   "icon": "./skills-v3/icons/spoils-of-war.svg",
    "requirement": "C:45 marksman rifle kills",
    "tags": [
     "Marksman",
@@ -1209,7 +1209,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Steady Hands",
    "category": "Potenza di fuoco",
    "cost": 3,
-   "icon": "/skills-v3/icons/steady-hands.svg",
+   "icon": "./skills-v3/icons/steady-hands.svg",
    "requirement": "C:115 Versatile weapon kills",
    "tags": [
     "Assault Rifle",
@@ -1223,7 +1223,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta borsoni+",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/stockpile-bags-plus.svg",
+   "icon": "./skills-v3/icons/stockpile-bags-plus.svg",
    "requirement": "I40",
    "tags": [],
    "effect": "Aggiunge una carica a ciascun borsone piazzabile."
@@ -1234,7 +1234,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta strumenti+",
    "category": "Logistica",
    "cost": 3,
-   "icon": "/skills-v3/icons/stockpile-tool-plus.svg",
+   "icon": "./skills-v3/icons/stockpile-tool-plus.svg",
    "requirement": "I60",
    "tags": [],
    "effect": "Consente due strumenti in più."
@@ -1245,7 +1245,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Trauma Response",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/trauma-response.svg",
+   "icon": "./skills-v3/icons/trauma-response.svg",
    "requirement": "I60",
    "tags": [],
    "effect": "Per ogni punto di danno sulla piastra Resistente attiva, ottieni l'1% di riduzione del danno."
@@ -1256,7 +1256,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Under Pressure",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/under-pressure.svg",
+   "icon": "./skills-v3/icons/under-pressure.svg",
    "requirement": "C:2 sliding headshot kills",
    "tags": [],
    "effect": "Una schivata riuscita recupera 2 HP oppure, a salute piena, 2 adrenalina."
@@ -1267,7 +1267,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Fermezza",
    "category": "Sopravvivenza",
    "cost": 3,
-   "icon": "/skills-v3/icons/unshakable.svg",
+   "icon": "./skills-v3/icons/unshakable.svg",
    "requirement": "I70",
    "tags": [],
    "effect": "Ti liberi dagli attacchi di stordimento di Zapper e Cloaker; recupero di 60 s."
@@ -1278,7 +1278,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Adrenaline Rush",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/adrenaline-rush.svg",
+   "icon": "./skills-v3/icons/adrenaline-rush.svg",
    "requirement": "C:15 medic bags deployed",
    "tags": [],
    "effect": "Ogni quantità di adrenalina ottenuta aumenta del 25%."
@@ -1289,7 +1289,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Annihilation",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/annihilation.svg",
+   "icon": "./skills-v3/icons/annihilation.svg",
    "requirement": "C:15 special enemies killed with Tactical weapons",
    "tags": [
     "Shotgun",
@@ -1303,7 +1303,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Armor Breaker",
    "category": "Arsenale",
    "cost": 4,
-   "icon": "/skills-v3/icons/armor-breaker.svg",
+   "icon": "./skills-v3/icons/armor-breaker.svg",
    "requirement": "C:15 ammo bags deployed",
    "tags": [
     "Ammo Bag"
@@ -1316,7 +1316,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Armor Station",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/armor-station.svg",
+   "icon": "./skills-v3/icons/armor-station.svg",
    "requirement": "C:10 armor bags deployed",
    "tags": [
     "Armor Bag"
@@ -1329,7 +1329,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Berserker",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/berserker.svg",
+   "icon": "./skills-v3/icons/berserker.svg",
    "requirement": "C:3 sliding kills with Close Quarters weapons",
    "tags": [
     "SMG",
@@ -1343,7 +1343,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cam Distortion",
    "category": "Astuzia",
    "cost": 4,
-   "icon": "/skills-v3/icons/cam-distortion.svg",
+   "icon": "./skills-v3/icons/cam-distortion.svg",
    "requirement": "C:20 ECM jammers placed",
    "tags": [
     "ECM Jammer"
@@ -1356,7 +1356,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Chain Reaction",
    "category": "Arsenale",
    "cost": 4,
-   "icon": "/skills-v3/icons/chain-reaction.svg",
+   "icon": "./skills-v3/icons/chain-reaction.svg",
    "requirement": "C:45 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -1369,7 +1369,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Collateral Damage",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/collateral-damage.svg",
+   "icon": "./skills-v3/icons/collateral-damage.svg",
    "requirement": "C:170 machine gun kills",
    "tags": [
     "LMG",
@@ -1383,7 +1383,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Combat Reload",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/combat-reload.svg",
+   "icon": "./skills-v3/icons/combat-reload.svg",
    "requirement": "C:10 pistol kills",
    "tags": [
     "Pistol",
@@ -1397,7 +1397,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Occhio di falco",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/crack-shot.svg",
+   "icon": "./skills-v3/icons/crack-shot.svg",
    "requirement": "I90",
    "tags": [],
    "effect": "Bonus danno indicato dal planner: 20% contro bersagli a 10 m o più."
@@ -1408,7 +1408,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Dodge This",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/dodge-this.svg",
+   "icon": "./skills-v3/icons/dodge-this.svg",
    "requirement": "C:300 meters slid",
    "tags": [],
    "effect": "Schivata base del 20%; la probabilità massima cala del 20% per ogni piastra attiva."
@@ -1419,7 +1419,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Escape Artist",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/escape-artist.svg",
+   "icon": "./skills-v3/icons/escape-artist.svg",
    "requirement": "C:150 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -1432,7 +1432,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Grapeshot",
    "category": "Logistica",
    "cost": 4,
-   "icon": "/skills-v3/icons/bola-wrap.svg",
+   "icon": "./skills-v3/icons/bola-wrap.svg",
    "requirement": "D",
    "tags": [
     "Bola Wrangler"
@@ -1445,7 +1445,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Guardian Angel",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/guardian-angel.svg",
+   "icon": "./skills-v3/icons/guardian-angel.svg",
    "requirement": "I80",
    "tags": [],
    "effect": "Dopo aver rianimato un compagno, siete entrambi protetti dai danni per 4 s."
@@ -1456,7 +1456,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Head Games",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/head-games.svg",
+   "icon": "./skills-v3/icons/head-games.svg",
    "requirement": "C:30 Lethal weapon kills",
    "tags": [
     "Pistol",
@@ -1470,7 +1470,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Health Guru",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/health-guru.svg",
+   "icon": "./skills-v3/icons/health-guru.svg",
    "requirement": "I90",
    "tags": [
     "Medic Bag"
@@ -1483,7 +1483,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Hollow-Point Rounds",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/hollow-point-rounds.svg",
+   "icon": "./skills-v3/icons/hollow-point-rounds.svg",
    "requirement": "C:25 pistol kills",
    "tags": [
     "Pistol",
@@ -1497,7 +1497,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Hot Streak",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/hot-streak-formerly-smgenius.svg",
+   "icon": "./skills-v3/icons/hot-streak-formerly-smgenius.svg",
    "requirement": "C:40 Wild weapon kills",
    "tags": [
     "Revolver",
@@ -1511,7 +1511,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Insurance Plan",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/insurance-plan.svg",
+   "icon": "./skills-v3/icons/insurance-plan.svg",
    "requirement": "C:38 civilians zip-tied",
    "tags": [],
    "effect": "Per ogni ostaggio legato entro 15 m, la squadra riceve il 5% di danni in meno fino al 50%; non cumulabile con altre copie della skill."
@@ -1522,7 +1522,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Colpo di judo",
    "category": "Astuzia",
    "cost": 4,
-   "icon": "/skills-v3/icons/judo-chop.svg",
+   "icon": "./skills-v3/icons/judo-chop.svg",
    "requirement": "C:110 suppressed weapon kills",
    "tags": [],
    "effect": "Una mischia rapida su una guardia ignara la elimina; il gioco richiede un esame ravvicinato per rilevare il corpo."
@@ -1533,7 +1533,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Machine War",
    "category": "Arsenale",
    "cost": 4,
-   "icon": "/skills-v3/icons/machine-war.svg",
+   "icon": "./skills-v3/icons/machine-war.svg",
    "requirement": "C:275 sentry kills",
    "tags": [
     "Sentry Turret"
@@ -1546,7 +1546,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Master Key",
    "category": "Astuzia",
    "cost": 4,
-   "icon": "/skills-v3/icons/master-key.svg",
+   "icon": "./skills-v3/icons/master-key.svg",
    "requirement": "C:3 door locks destroyed",
    "tags": [],
    "effect": "I colpi in mischia aprono serrature scassinabili e sbloccano le porte sfondabili invece di romperle."
@@ -1557,7 +1557,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Overcharged",
    "category": "Arsenale",
    "cost": 4,
-   "icon": "/skills-v3/icons/overcharged.svg",
+   "icon": "./skills-v3/icons/overcharged.svg",
    "requirement": "C:45 enemies stunned",
    "tags": [
     "Shock Grenade"
@@ -1570,7 +1570,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Stella della radio",
    "category": "Astuzia",
    "cost": 4,
-   "icon": "/skills-v3/icons/radio-star.svg",
+   "icon": "./skills-v3/icons/radio-star.svg",
    "requirement": "C:3 heist lures used",
    "tags": [],
    "effect": "Ottieni 1 Runtime e puoi hackerare la radio di una guardia in vista per distrarla 10 s; recupero 20 s. Interrompe scorta o detenzione."
@@ -1581,7 +1581,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Seeing Red",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/seeing-red.svg",
+   "icon": "./skills-v3/icons/seeing-red.svg",
    "requirement": "C:5 heists completed after assault began",
    "tags": [],
    "effect": "Con l'adrenalina infliggi il 15% di danni in più."
@@ -1592,7 +1592,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Skull Trauma",
    "category": "Potenza di fuoco",
    "cost": 4,
-   "icon": "/skills-v3/icons/skull-trauma.svg",
+   "icon": "./skills-v3/icons/skull-trauma.svg",
    "requirement": "C:45 revolver kills",
    "tags": [
     "Revolver",
@@ -1606,7 +1606,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta borsoni++",
    "category": "Logistica",
    "cost": 4,
-   "icon": "/skills-v3/icons/stockpile-bags-plusplus.svg",
+   "icon": "./skills-v3/icons/stockpile-bags-plusplus.svg",
    "requirement": "I90",
    "tags": [],
    "effect": "Aggiunge due cariche a ciascun borsone piazzabile."
@@ -1617,7 +1617,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta oggetti piazzabili+",
    "category": "Logistica",
    "cost": 4,
-   "icon": "/skills-v3/icons/stockpile-deployables-plus.svg",
+   "icon": "./skills-v3/icons/stockpile-deployables-plus.svg",
    "requirement": "I100",
    "tags": [],
    "effect": "Consente due piazzabili in più."
@@ -1628,7 +1628,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cinturone multiuso+",
    "category": "Logistica",
    "cost": 4,
-   "icon": "/skills-v3/icons/extra-pockets.svg",
+   "icon": "./skills-v3/icons/extra-pockets.svg",
    "requirement": "I100",
    "tags": [],
    "effect": "Consente due lanciabili in più."
@@ -1639,7 +1639,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Scorta armi+",
    "category": "Logistica",
    "cost": 4,
-   "icon": "/skills-v3/icons/stockpile-weapons-plus.svg",
+   "icon": "./skills-v3/icons/stockpile-weapons-plus.svg",
    "requirement": "I80",
    "tags": [],
    "effect": "Aumenta del 50% la riserva di munizioni delle armi."
@@ -1650,7 +1650,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Sunburn",
    "category": "Arsenale",
    "cost": 4,
-   "icon": "/skills-v3/icons/sunburn.svg",
+   "icon": "./skills-v3/icons/sunburn.svg",
    "requirement": "C:160 enemies affected by flashbangs",
    "tags": [
     "Flashbang Grenade"
@@ -1663,7 +1663,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Thrill Seeker",
    "category": "Sopravvivenza",
    "cost": 4,
-   "icon": "/skills-v3/icons/thrill-seeker.svg",
+   "icon": "./skills-v3/icons/thrill-seeker.svg",
    "requirement": "C:140 loose valuables in completed heists",
    "tags": [],
    "effect": "Senza maschera, l'adrenalina non diminuisce."
@@ -1674,7 +1674,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Bullet Frenzy",
    "category": "Arsenale",
    "cost": 5,
-   "icon": "/skills-v3/icons/bullet-frenzy.svg",
+   "icon": "./skills-v3/icons/bullet-frenzy.svg",
    "requirement": "C:35 ammo bags deployed",
    "tags": [
     "Ammo Bag"
@@ -1687,7 +1687,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Point Blank",
    "category": "Potenza di fuoco",
    "cost": 5,
-   "icon": "/skills-v3/icons/point-blank.svg",
+   "icon": "./skills-v3/icons/point-blank.svg",
    "requirement": "I100",
    "tags": [],
    "effect": "Infliggi il 10% di danno aggiuntivo entro 3 m."
@@ -1698,7 +1698,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Punch Through",
    "category": "Potenza di fuoco",
    "cost": 5,
-   "icon": "/skills-v3/icons/rifleman.svg",
+   "icon": "./skills-v3/icons/rifleman.svg",
    "requirement": "C:130 marksman rifle kills",
    "tags": [
     "Marksman",
@@ -1712,7 +1712,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Relay Node",
    "category": "Astuzia",
    "cost": 5,
-   "icon": "/skills-v3/icons/relay-node.svg",
+   "icon": "./skills-v3/icons/relay-node.svg",
    "requirement": "D",
    "tags": [
     "Snitch"
@@ -1725,7 +1725,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Ricochet",
    "category": "Potenza di fuoco",
    "cost": 5,
-   "icon": "/skills-v3/icons/ricochet.svg",
+   "icon": "./skills-v3/icons/ricochet.svg",
    "requirement": "C:4 double kills with Lethal weapons",
    "tags": [
     "Marksman",
@@ -1739,7 +1739,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Smokescreen",
    "category": "Sopravvivenza",
    "cost": 5,
-   "icon": "/skills-v3/icons/smoke-screen.svg",
+   "icon": "./skills-v3/icons/smoke-screen.svg",
    "requirement": "C:300 enemies affected by smoke",
    "tags": [
     "Smoke Grenade"
@@ -1752,7 +1752,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Punto ideale",
    "category": "Potenza di fuoco",
    "cost": 5,
-   "icon": "/skills-v3/icons/sweet-spot.svg",
+   "icon": "./skills-v3/icons/sweet-spot.svg",
    "requirement": "I90",
    "tags": [],
    "effect": "Bonus danno riportato nel planner: 10% a distanze fra 3 e 10 m."
@@ -1763,7 +1763,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "The Good Stuff",
    "category": "Logistica",
    "cost": 5,
-   "icon": "/skills-v3/icons/the-good-stuff.svg",
+   "icon": "./skills-v3/icons/the-good-stuff.svg",
    "requirement": "D",
    "tags": [
     "Snowy"
@@ -1776,7 +1776,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Trade Broker",
    "category": "Logistica",
    "cost": 5,
-   "icon": "/skills-v3/icons/trade-broker.svg",
+   "icon": "./skills-v3/icons/trade-broker.svg",
    "requirement": "C:40 hostages traded",
    "tags": [],
    "effect": "Ogni ostaggio scambiato vale quattro ostaggi aggiuntivi."
@@ -1787,7 +1787,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Cheap Trick",
    "category": "Potenza di fuoco",
    "cost": 6,
-   "icon": "/skills-v3/icons/cheap-trick.svg",
+   "icon": "./skills-v3/icons/cheap-trick.svg",
    "requirement": "C:40 Tactical weapon kills",
    "tags": [
     "Pistol",
@@ -1801,7 +1801,7 @@ globalThis.PD3_SKILLS_V3 = {
    "label": "Crumple Zone",
    "category": "Potenza di fuoco",
    "cost": 6,
-   "icon": "/skills-v3/icons/crumple-zone.svg",
+   "icon": "./skills-v3/icons/crumple-zone.svg",
    "requirement": "C:45 Brutal weapon kills",
    "tags": [
     "LMG",
@@ -1820,7 +1820,7 @@ globalThis.PD3_SKILLS_V3 = {
     "beast-of-burden"
    ],
    "effect": "+10% velocità di corsa con maschera.",
-   "icon": "/skills-v3/roles/professional.svg",
+   "icon": "./skills-v3/roles/professional.svg",
    "dlc": false
   },
   {
@@ -1832,7 +1832,7 @@ globalThis.PD3_SKILLS_V3 = {
     "consummerism"
    ],
    "effect": "Le eliminazioni entro 8 m hanno il 20% di probabilità di destabilizzare i nemici non speciali vicini entro 5 m.",
-   "icon": "/skills-v3/roles/assault.svg",
+   "icon": "./skills-v3/roles/assault.svg",
    "dlc": false
   },
   {
@@ -1844,7 +1844,7 @@ globalThis.PD3_SKILLS_V3 = {
     "extra-protection"
    ],
    "effect": "Rigenerazione delle piastre più veloce del 15%.",
-   "icon": "/skills-v3/roles/enforcer.svg",
+   "icon": "./skills-v3/roles/enforcer.svg",
    "dlc": false
   },
   {
@@ -1857,7 +1857,7 @@ globalThis.PD3_SKILLS_V3 = {
     "concealed-carry"
    ],
    "effect": "Nessun rallentamento con scudo umano; a terra puoi chiedere a un ostaggio vicino di rianimarti.",
-   "icon": "/skills-v3/roles/grifter.svg",
+   "icon": "./skills-v3/roles/grifter.svg",
    "dlc": false
   },
   {
@@ -1869,7 +1869,7 @@ globalThis.PD3_SKILLS_V3 = {
     "playback"
    ],
    "effect": "Hacking, telefoni e QR +50% di velocità; risposte alle radio istantanee; +1 Runtime.",
-   "icon": "/skills-v3/roles/hacker.svg",
+   "icon": "./skills-v3/roles/hacker.svg",
    "dlc": false
   },
   {
@@ -1880,7 +1880,7 @@ globalThis.PD3_SKILLS_V3 = {
     "ricochet"
    ],
    "effect": "Colpo alla testa con Marksman: recupera un proiettile nel caricatore, ogni 2 s.",
-   "icon": "/skills-v3/roles/sharpshooter.svg",
+   "icon": "./skills-v3/roles/sharpshooter.svg",
    "dlc": false
   },
   {
@@ -1892,7 +1892,7 @@ globalThis.PD3_SKILLS_V3 = {
     "full-recall"
    ],
    "effect": "Interazioni con trapano e lancia termica +50% di velocità; torrette marcano gli speciali in vista.",
-   "icon": "/skills-v3/roles/technician.svg",
+   "icon": "./skills-v3/roles/technician.svg",
    "dlc": false
   },
   {
@@ -1905,7 +1905,7 @@ globalThis.PD3_SKILLS_V3 = {
     "the-good-stuff"
    ],
    "effect": "Ogni 30 proiettili da un unico caricatore, a salute piena guadagni 20 adrenalina; con adrenalina, −20% danni ricevuti.",
-   "icon": "/skills-v3/roles/mad-dog-maverick.svg",
+   "icon": "./skills-v3/roles/mad-dog-maverick.svg",
    "dlc": true
   },
   {
@@ -1918,7 +1918,7 @@ globalThis.PD3_SKILLS_V3 = {
     "relay-node"
    ],
    "effect": "I droni hackerati restano alleati fino alla distruzione, quando il Runtime viene restituito.",
-   "icon": "/skills-v3/roles/operator.svg",
+   "icon": "./skills-v3/roles/operator.svg",
    "dlc": true
   }
  ],
@@ -1964,15 +1964,15 @@ globalThis.PD3_SKILLS_V3 = {
     "stockpile-bags-plus",
     "stockpile-bags-plusplus",
     "stockpile-deployables",
-    "stockpile-deployables-plus",
-    "stockpile-weapons-plus",
-    "high-explosive",
     "head-guard",
     "unshakable",
     "bastion",
     "stockpile-weapons",
     "strong-armed",
-    "breaking-point"
+    "breaking-point",
+    "armor-shredder",
+    "cracked",
+    "rifleman"
    ],
    "budget": 50
   },
@@ -2042,18 +2042,17 @@ globalThis.PD3_SKILLS_V3 = {
     "scavenger",
     "utility-belt",
     "stockpile-bags",
-    "stockpile-bags-plus",
     "stockpile-bags-plusplus",
     "stockpile-deployables",
-    "stockpile-deployables-plus",
-    "stockpile-weapons-plus",
-    "high-explosive",
     "head-guard",
     "unshakable",
     "bastion",
     "stockpile-weapons",
     "strong-armed",
-    "breaking-point"
+    "breaking-point",
+    "cracked",
+    "rifleman",
+    "crumple-zone"
    ],
    "budget": 50
   },
@@ -2085,5 +2084,57 @@ globalThis.PD3_SKILLS_V3 = {
    ],
    "budget": 50
   }
- ]
+ ],
+ "previousLoudPresets": {
+  "FULL LOUD": {
+   "name": "FULL LOUD",
+   "role": "enforcer",
+   "paid": [
+    "speedloader",
+    "crack-shot",
+    "sweet-spot",
+    "scavenger",
+    "utility-belt",
+    "stockpile-bags",
+    "stockpile-bags-plus",
+    "stockpile-bags-plusplus",
+    "stockpile-deployables",
+    "stockpile-deployables-plus",
+    "stockpile-weapons-plus",
+    "high-explosive",
+    "head-guard",
+    "unshakable",
+    "bastion",
+    "stockpile-weapons",
+    "strong-armed",
+    "breaking-point"
+   ],
+   "budget": 50
+  },
+  "STANDARD LOUD": {
+   "name": "STANDARD LOUD",
+   "role": "enforcer",
+   "paid": [
+    "speedloader",
+    "crack-shot",
+    "sweet-spot",
+    "scavenger",
+    "utility-belt",
+    "stockpile-bags",
+    "stockpile-bags-plus",
+    "stockpile-bags-plusplus",
+    "stockpile-deployables",
+    "stockpile-deployables-plus",
+    "stockpile-weapons-plus",
+    "high-explosive",
+    "head-guard",
+    "unshakable",
+    "bastion",
+    "stockpile-weapons",
+    "strong-armed",
+    "breaking-point"
+   ],
+   "budget": 50
+  }
+ }
 };

@@ -10,6 +10,9 @@
   const FIFTY_MARK = 'pd3-presets-50-v1';
   const FIFTY_BACKUP = 'pd3-presets-before-50-2026-12-30';
   const additions = {"FULL STEALTH": ["utility-belt", "pied-piper"], "STANDARD STEALTH": ["utility-belt", "pied-piper"], "FULL LOUD": ["breaking-point"], "STANDARD LOUD": ["breaking-point"], "Soma": ["stockpile-bags-plus"], "STANDARD SOMA": ["stockpile-bags-plus"]};
+  const DLC_MARK = "pd3-loud-anti-dozer-2026-12-30";
+  const DLC_BACKUP = "pd3-before-anti-dozer-2026-12-30";
+  const oldGear = {"FULL LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}}}, "STANDARD LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}, "secondary": {"sight": "Sight_Box", "mag": "S403_Mag_Extended"}}}};
   const LOUD_BACKUP = 'pd3-loud-before-enforcer-2026-12-27';
 
   const byId = new Map(D.skills.map(s => [s.id, s]));
@@ -38,7 +41,7 @@
   // If duplicate names exist, prefer supplied stable ID; otherwise seed a separate record.
   function migrate(storage, seed) {
     const raw=read(storage);
-    if(storage.getItem(MARK))return updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed);
+    if(storage.getItem(MARK))return updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, raw, seed), seed), seed), seed);
     const next=raw.slice();
     for(const p of D.presets) {
       const base=seed.find(b=>normal(b.name)===normal(p.name));
@@ -49,13 +52,13 @@
         if(matches.length===1)idx=matches[0];
       }
       if(idx>=0){
-        if(!p.name.startsWith('STANDARD ')&&String(next[idx].skillsVersion)!=='3')next[idx]=applyPreset(next[idx],p);
+        if(!p.name.startsWith('STANDARD ')&&String(next[idx].skillsVersion)!=='3')next[idx]=applyPreset(next[idx],D.previousLoudPresets[p.name]||p);
       }else next.push(applyPreset(base,p));
     }
     if(raw.length&&!storage.getItem(BACKUP))storage.setItem(BACKUP,JSON.stringify({version:1,builds:raw}));
     storage.setItem(KEY,JSON.stringify(next));
     storage.setItem(MARK,'1');
-    return updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed), seed);
+    return updateDlcPresets(storage, updateFiftyPresets(storage, addStandardPresets(storage, updateLoudPreset(storage, next, seed), seed), seed), seed);
   }
   // Add the three new standard templates once for existing users; never replace named custom builds.
   function addStandardPresets(storage, builds, seed) {
@@ -74,7 +77,7 @@
   // A customized skills selection, budget or role remains untouched.
   function updateLoudPreset(storage, builds, seed) {
     if(storage.getItem(LOUD_MARK))return builds;
-    const preset=D.presets.find(p=>p.name==='FULL LOUD');
+    const preset=D.previousLoudPresets['FULL LOUD'];
     const base=seed.find(b=>normal(b.name)===normal(preset.name));
     const previous=preset.paid.filter(id=>id!=='bastion'&&!additions[preset.name].includes(id)).concat('extra-protection');
     const expected=new Set(previous);
@@ -106,16 +109,37 @@
         if(matches.length===1)idx=matches[0];
       }
       const b=next[idx]; if(!b||String(b.skillsVersion)!=='3'||String(b.budget)!=='47'||getRole(b.role)?.id!==p.role)continue;
-      const expected=new Set(p.paid.filter(id=>!additions[p.name].includes(id)));
+      const oldPreset=D.previousLoudPresets[p.name]||p;
+      const expected=new Set(oldPreset.paid.filter(id=>!additions[p.name].includes(id)));
       const old=decode(b).paid;
       if(old.size!==expected.size||![...old].every(id=>expected.has(id)))continue;
-      backups.push(b);next[idx]=applyPreset(b,p);
+      backups.push(b);next[idx]=applyPreset(b,oldPreset);
     }
     if(backups.length){
       if(!storage.getItem(FIFTY_BACKUP))storage.setItem(FIFTY_BACKUP,JSON.stringify(backups));
       storage.setItem(KEY,JSON.stringify(next));
     }
     storage.setItem(FIFTY_MARK,'1');
+    return next;
+  }
+  // Upgrade only the unmodified published loud preset, not user-created/custom setups.
+  function updateDlcPresets(storage, builds, seed) {
+    if(storage.getItem(DLC_MARK))return builds;
+    const next=builds.slice(), backups=[];
+    const canonical=v=>JSON.stringify(v??{},Object.keys(v??{}).sort());
+    for(const p of D.presets.filter(p=>p.name.includes('LOUD'))){
+      const base=seed.find(b=>normal(b.name)===normal(p.name));
+      const idx=next.findIndex(b=>b.id===base.id);
+      const b=next[idx],old=D.previousLoudPresets[p.name],g=oldGear[p.name];
+      if(!b||String(b.budget)!=='50'||getRole(b.role)?.id!==old.role||String(b.skillsVersion)!=='3')continue;
+      const paid=decode(b).paid;
+      if(paid.size!==old.paid.length||!old.paid.every(id=>paid.has(id)))continue;
+      if(b.primary!==g.primary||b.overkill!==g.overkill||canonical(b.attachments?.primary)!==canonical(g.attachments.primary))continue;
+      backups.push(b);
+      next[idx]=applyPreset({...b,primary:base.primary,overkill:base.overkill,attachments:{...b.attachments,primary:base.attachments.primary},notes:[b.notes,base.notes].filter(Boolean).join('\n')},p);
+    }
+    if(backups.length){if(!storage.getItem(DLC_BACKUP))storage.setItem(DLC_BACKUP,JSON.stringify(backups));storage.setItem(KEY,JSON.stringify(next));}
+    storage.setItem(DLC_MARK,'1');
     return next;
   }
   const restoreLegacy = storage=>storage.getItem(BACKUP);
@@ -146,5 +170,5 @@
     const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
     builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
   }
-  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
 })();
