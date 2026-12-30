@@ -21,6 +21,16 @@
   const oldGear = {"FULL LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}}}, "STANDARD LOUD": {"primary": "VF-7S", "overkill": "HET-5 Volpe rossa", "attachments": {"primary": {"sight": "Sight_ClassicRDS", "barrelExtension": "BarrelExt_HybridMB", "grip": "Grip_Biofit", "mag": "VF7S_Mag_Extended"}, "secondary": {"sight": "Sight_Box", "mag": "S403_Mag_Extended"}}}};
   const LOUD_BACKUP = 'pd3-loud-before-enforcer-2026-12-27';
 
+  const NAME_MARK = 'pd3-preset-names-2026-12-30-v1';
+  const NAME_BACKUP = 'pd3-preset-names-before-2026-12-30-v1';
+  const renamedPresets = new Map([['Soma','SOMA'],['SNIPER DLC','SNIPER'],['SNIPER STANDARD','STANDARD SNIPER']]);
+  const canonicalPresetName = name => renamedPresets.get(name) ?? name;
+  const presetOrder = new Map(['FULL STEALTH','FULL LOUD','SOMA','SNIPER','STANDARD STEALTH','STANDARD LOUD','STANDARD SOMA','STANDARD SNIPER'].map((name,index)=>[name,index]));
+  function orderBuilds(builds){
+    const rank=b=>presetOrder.get(String(canonicalPresetName(b?.name)??'').trim().toUpperCase())??presetOrder.size;
+    return builds.slice().sort((a,b)=>rank(a)-rank(b));
+  }
+  const isSniperName = name => /^(?:SNIPER(?:\s|$)|STANDARD\s+SNIPER(?:\s|$))/i.test(String(name ?? '').trim());
   const byId = new Map(D.skills.map(s => [s.id, s]));
   const roles = new Map(D.roles.map(r => [r.id,r]));
   const normal = s => String(s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
@@ -199,6 +209,16 @@
       if(next.some((b,i)=>b!==builds[i])){storage.setItem('pd3-before-mercenary-mix-2026-12-30',JSON.stringify(builds.filter((b,i)=>b!==next[i])));storage.setItem(KEY,JSON.stringify(next))}
       storage.setItem(PLATES_MARK,'1');builds=next;
     }
+    // Rename existing presets in place once. Never recreate or replace a build.
+    if(!storage.getItem(NAME_MARK)){
+      const changes=builds.filter(b=>canonicalPresetName(b.name)!==b.name);
+      if(changes.length){
+        const next=builds.map(b=>canonicalPresetName(b.name)===b.name?b:{...b,name:canonicalPresetName(b.name)});
+        if(!storage.getItem(NAME_BACKUP))storage.setItem(NAME_BACKUP,JSON.stringify(changes.map(b=>({id:b.id,name:b.name}))));
+        storage.setItem(KEY,JSON.stringify(next));builds=next;
+      }
+      storage.setItem(NAME_MARK,'1');
+    }
     return builds;
   }
   const restoreLegacy = storage=>storage.getItem(BACKUP);
@@ -229,5 +249,5 @@
     const out={...b,role:roles.get(role).label,budget:String(cap(budget)),patch:D.version,skillsVersion:'3',skills:serialize(role,paid)};
     builds[idx]=out;storage.setItem(KEY,JSON.stringify(builds));return out;
   }
-  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,PERK_MARK,PERK_BACKUP,SNIPER_MARK,CATALOG_MARK,CATALOG_BACKUP,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
+  globalThis.PD3_V3_STORE={KEY,BACKUP,MARK,LOUD_MARK,LOUD_BACKUP,STANDARD_MARK,FIFTY_MARK,FIFTY_BACKUP,DLC_MARK,DLC_BACKUP,PERK_MARK,PERK_BACKUP,SNIPER_MARK,CATALOG_MARK,CATALOG_BACKUP,NAME_MARK,NAME_BACKUP,canonicalPresetName,orderBuilds,isSniperName,byId,roles,normal,getSkill,getRole,cap,free,effective,cost,serialize,read,applyPreset,migrate,decode,save,restoreLegacy};
 })();

@@ -124,7 +124,7 @@ function load(id){
  render();
 }
 function loadAll(){
- try{builds=S.read(localStorage).filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string')}catch(e){say(e.message);builds=[]}
+ try{builds=S.orderBuilds(S.read(localStorage).filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string'))}catch(e){say(e.message);builds=[]}
  $('loadout').replaceChildren();if(!builds.length)$('loadout').append(el('option','Nessun loadout salvato'));
  for(const b of builds){const o=el('option',b.name);o.value=b.id;$('loadout').append(o)}
  const param=new URLSearchParams(location.search).get('loadout');let id=builds.some(x=>x.id===param)?param:builds[0]?.id;

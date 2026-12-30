@@ -9,7 +9,7 @@ function clean(v){
  if(typeof v?.name!=='string'||!v.name.trim())return null;
  const o={};
  for(const f of fields)o[f]=typeof v[f]==='string'||typeof v[f]==='number'?String(v[f]).slice(0,3000):'';
- o.name=o.name.trim().slice(0,90);
+ o.name=PD3_V3_STORE.canonicalPresetName(o.name.trim().slice(0,90));
  o.style=['Stealth','Loud','Ibrida'].includes(o.style)?o.style:'Stealth';
  o.budget=String(Math.min(200,Math.max(0,Math.trunc(Number(o.budget)||0))));
  o.skills=(Array.isArray(v.skills)?v.skills:[]).slice(0,100).filter(s=>typeof s?.name==='string'&&s.name.trim()).map(s=>({name:s.name.trim().slice(0,120),skillId:typeof s.skillId==='string'?s.skillId.slice(0,100):undefined,rank:['Asso','Gratis','Equipaggiata'].includes(s.rank)?s.rank:'Base',cost:Math.min(99,Math.max(0,Math.trunc(Number(s.cost)||0)))}));

@@ -232,3 +232,210 @@ nav.bottomnav>a[aria-current=page]>.nav-indicator{background:#2a5438;box-shadow:
  #gear .gun-card .weapon svg,#gear .gun-card .weapon .gear-render{height:96px}
  #gear .weapon-select{min-height:44px}
 }
+
+/* Banner 1.7 — integrate the custom mask into the editorial artwork; no floating app icon. */
+.hero{background:radial-gradient(ellipse at 83% 34%,#285b4354,transparent 52%),linear-gradient(112deg,#142920 0,#101e18 56%,#101a17 100%);min-height:162px}
+.hero .wrap{align-items:center;min-height:130px;isolation:isolate}
+.hero-copy{position:relative;z-index:2;flex:1 1 auto;max-width:70%;padding:.3rem 0}
+.hero .hero-kicker{color:#a2d9bd;font-size:.69rem;letter-spacing:.15em}
+.hero .hero-kicker::before{width:6px;height:6px;box-shadow:0 0 10px #5be6b35c}
+.hero .hero-copy h1{font-size:clamp(2.5rem,5.2vw,4.2rem);line-height:.92;letter-spacing:-.055em;font-weight:950;margin:.05rem 0 .58rem;text-shadow:0 4px 22px #0006}
+.hero .hero-copy h1 span{color:#67e2b0;display:block}
+.hero-copy p.muted{font-size:.94rem;letter-spacing:.005em;color:#b0c5ba;margin:0}
+.hero-art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:clamp(240px,35vw,390px);height:calc(100% + 3rem);z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:flex-end}
+.hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 12px #0004)}
+.hero-art svg .hero-mask{opacity:.89}
+.hero-art svg .hero-art-trails{opacity:.78}
+@media(min-width:761px){.hero .hero-copy h1 span{display:inline}.hero .hero-copy{max-width:75%}}
+@media(max-width:760px){
+ .hero{padding:1rem 0;min-height:123px}
+ .hero .wrap{min-height:100px}
+ .hero .hero-copy{max-width:73%;padding:0}
+ .hero .hero-kicker{font-size:.59rem;letter-spacing:.11em;margin-bottom:.42rem}
+ .hero .hero-copy h1{font-size:clamp(1.85rem,7.2vw,2.4rem);line-height:.93;letter-spacing:-.045em;margin-bottom:.48rem}
+ .hero-copy p.muted{font-size:.76rem;line-height:1.5}
+ .hero-art{width:clamp(190px,52vw,260px);height:calc(100% + 2rem);right:-9px}
+ .hero-art svg{filter:drop-shadow(0 3px 6px #0004)}
+ .hero-art svg .hero-art-trails{opacity:.48}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-art svg .hero-mask{animation:mask-arrive .55s cubic-bezier(.2,.7,.25,1) both}
+ @keyframes mask-arrive{from{opacity:0;filter:brightness(.65)}to{opacity:.89;filter:brightness(1)}}
+}
+
+/* 1.8 — tactical editorial: charcoal surfaces, purposeful colour, spacious cards.
+   No official Skills & Roles geometry or data is changed. */
+:root{--crew-accent:#6df5bf;--crew-ivory:#f0f3f4;--crew-muted:#9faab0;--crew-panel:#171d21;--crew-border:#30393e;--crew-shadow:0 16px 36px #0005}
+html{background:#0c1012}
+body:not(:has(.builder)){background:radial-gradient(ellipse at 80% -5%,#1d3030 0%,transparent 34%),#0c1012;color:#f2f4f4}
+body>header{background:#111619;border-color:#262f33;box-shadow:none}
+body>header .wrap{min-height:54px}
+.game-brand .tool-mark{color:#71efbb}
+.backup-link{color:#b3bfc3;font-size:.82rem}
+.backup-link svg{color:var(--crew-accent)}
+.hero{background:linear-gradient(115deg,#242d32 0%,#1b2829 52%,#101b1b 100%);border-bottom:1px solid #364347;box-shadow:0 10px 28px #0004}
+.hero::before{background:linear-gradient(90deg,#0a121b00,#59eeaf10),repeating-linear-gradient(127deg,transparent 0 65px,#d5edf007 66px 67px)}
+.hero .hero-kicker{color:#bcd1ce}
+.hero .hero-copy h1{color:#f3f6f5}
+.hero .hero-copy h1 span{color:#72f2c0;text-shadow:0 0 30px #58e7b222}
+.hero-copy p.muted{color:#bac9cb}
+.hero-art svg .hero-mask{opacity:1}
+.card:not(.skill-card),.atlas-sheet,.keypad-card{background:#171e21;border-color:#303a40;box-shadow:0 12px 30px #0004}
+#archivePanel.archive-panel{background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;padding:0!important}
+.archive-heading{min-height:48px;align-items:center;margin:0}
+.archive-heading .archive-title-group{display:flex;align-items:center;gap:.5rem;min-width:0}
+.archive-heading h2{font-size:1.23rem!important;font-weight:900;letter-spacing:-.036em}
+#count{font:800 .71rem/1.3 ui-monospace,monospace;min-width:25px;padding:.19rem .32rem;border:0;border-radius:5px;background:#252f33;color:#d9e6e7;box-shadow:none}
+.archive-heading .new-build{display:flex;align-items:center;justify-content:center;gap:.36rem;min-height:40px;width:auto;white-space:nowrap;flex:none;border-radius:8px;background:#71efbb;color:#10231d;border:0;padding:.45rem .65rem;box-shadow:0 5px 15px #61eab323;font-size:.84rem}
+.archive-heading .new-build svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.archive-intro{font-size:.82rem;line-height:1.45;margin:.16rem 0 .9rem;color:#aebabe}
+.archive-filters{padding:0 0 4px;gap:.2rem;overflow:auto;scroll-snap-type:none;scrollbar-width:none;margin:0 0 .8rem;background:transparent;border-bottom:1px solid #2f383c}
+.archive-filter{position:relative;border:0;border-radius:0;color:#96a2a8;background:none;font-size:.78rem;font-weight:750;min-height:44px;padding:.38rem .58rem .56rem;flex:1}
+.archive-filter[aria-pressed=true]{background:transparent;color:#8cf6cc;border:0;box-shadow:none}
+.archive-filter[aria-pressed=true]::after{content:"";position:absolute;left:10%;right:10%;bottom:1px;height:3px;background:#71efbb;border-radius:3px;box-shadow:0 0 8px #6cf5bd69}
+.archive-filter:hover{color:#d6ffee;background:#18282a}
+#list{gap:.68rem}
+#list .btnList{--build-color:#7ce9bf;--build-ink:#254238;min-height:108px;padding:.8rem .77rem;background:radial-gradient(ellipse at 91% 50%,var(--build-ink),transparent 64%),linear-gradient(110deg,#242c30 0%,#1a2125 63%,#13191b 100%);grid-template-columns:minmax(0,1fr) minmax(78px,42%);gap:.02rem;border:1px solid #323c41;border-radius:10px;box-shadow:0 8px 17px #0004}
+#list .btnList[data-style="Loud"]{--build-color:#f8bf75;--build-ink:#503b2a}
+#list .btnList[data-style="Ibrida"]{--build-color:#b4bbfe;--build-ink:#363a55}
+#list .btnList[data-variant="sniper"]{--build-color:#87c9ff;--build-ink:#263b4b}
+#list .btnList::before{inset:.72rem auto .72rem 0;width:3px;border-radius:0 5px 5px 0;opacity:.95;background:var(--build-color);box-shadow:0 0 10px var(--build-color)}
+#list .btnList::after{content:"";position:absolute;z-index:0;inset:0 0 0 54%;pointer-events:none;background:repeating-linear-gradient(130deg,transparent 0 21px,#e4eff705 22px 23px);mask-image:linear-gradient(90deg,transparent,#000)}
+#list .btnList[aria-current=true]{background:radial-gradient(ellipse at 91% 50%,var(--build-ink),transparent 69%),#222b2e;border-color:var(--build-color);box-shadow:0 0 0 1px #ffffff0a,0 6px 20px #0005}
+#list .preset-info{position:relative;z-index:2;grid-column:1;grid-row:1;gap:.31rem}
+#list .preset-name{font-size:clamp(.96rem,4vw,1.15rem);color:#f5f7f7;font-weight:950;letter-spacing:-.035em;line-height:1.1}
+#list .preset-weapon-name{font-size:.77rem;color:#9eaeb1}
+#list .preset-meta{gap:.14rem .38rem;font-size:.69rem;color:#b6c3c6;line-height:1.3;max-width:100%}
+#list .preset-type{font:.75rem/1.2 ui-monospace,monospace;font-weight:850;color:var(--build-color);letter-spacing:.01em}
+.preset-role{font-weight:600}
+#list .preset-points{font:.68rem/1.2 ui-monospace,monospace;font-weight:800;color:#f1f6f3;border:0;background:#0d1416a8;padding:.18rem .3rem;border-radius:4px}
+#list .preset-thumb{position:relative;z-index:1;grid-column:2;grid-row:1;height:83px;align-self:center;margin:-.22rem -.12rem;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+#list .preset-thumb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px #000b);padding:0;transform:scale(1.06)}
+#list .btnList:hover .preset-thumb img{transform:scale(1.12) translateY(-1px)}
+#list .btnList:hover{border-color:var(--build-color);box-shadow:0 9px 24px #0005}
+#editor .guided{background:#151b1e;border-color:#303b40;box-shadow:0 14px 32px #0005}
+.editor-toolbar{background:#20292d}
+.wizard-steps button{background:#171e21;border-color:#354047;color:#bbc5c7}
+.wizard-steps [aria-current=step]{background:#233e34;border-color:#75efb9;color:#acffdb;box-shadow:none}
+#reviewGear .review-item{background:#1e272b;border-color:#354047;box-shadow:none}
+#reviewGear .review-item>dt{color:#b0bdc2}
+#reviewGear .review-gun{background:radial-gradient(ellipse at 50% 32%,#2f4b45,transparent 74%),#222b2f;border-color:#3e514e}
+#reviewGear .review-gun[data-field="overkill"]{background:radial-gradient(ellipse at 50% 32%,#51422e,transparent 74%),#272b2c;border-color:#806249}
+.review-weapon-box img{background:transparent;border:0;filter:drop-shadow(0 8px 7px #0009)}
+#reviewGear .specialty-badge{background:#141c20;border-color:#38454a;color:#c8e8dc}
+.review-equipment img,.review-role img{background:#161d20;border-color:#39454a}
+.points-ring{background:conic-gradient(#71f0bb var(--p),#39474c 0)}
+.points-ring::before{background:#141b1e}
+.build-cost{background:#1e2c2d;border-color:#34474a;box-shadow:none}
+.cost-totals .cost-amount{background:#11191b;border-color:#3c4e51}
+#editor .gear-card,.gear-card .weapon,.weapon{background-color:#161d20;border-color:#354349}
+.gear-card .weapon,.weapon{background:radial-gradient(ellipse at 45% 50%,#3b504b,transparent 78%),repeating-linear-gradient(0deg,transparent 0 17px,#c0e2d70a 18px),#11191c}
+.weapon-select,.loadout-action{background:#243d35;border-color:#3d6558;color:#c1ffe3}
+#weaponPicker,#nameDialog{background:#1a2226;border-color:#43535a}
+.picker-grid button{background:#202b30;border-color:#36484c}
+.primary{background:#71efbb;border:1px solid #71efbb;color:#10231d;box-shadow:0 4px 14px #62eba31c}
+.atlas-intro{background:linear-gradient(110deg,#263c3a,#182226);box-shadow:none}
+.atlas-tile{background:#1e272b;border-color:#354247;box-shadow:none}
+.atlas-tile .has-map{background:#182d2b;color:#b4e5d6}
+.keypad-card .dial button{background:#252f34;border-color:#3b4c50;box-shadow:0 3px 0 #0b1013,0 5px 12px #0003}
+.key-digit{background:#12191c;border-color:#3b484d}
+nav.bottomnav{background:#131a1deb;border-radius:13px 13px 0 0;border:1px solid #354347;box-shadow:0 -7px 24px #0008;gap:3px;padding:.25rem .55rem calc(.32rem + env(safe-area-inset-bottom,0px))}
+nav.bottomnav>a{color:#9faeb4;min-height:54px;gap:3px}
+nav.bottomnav>a[aria-current=page]{color:#83f3c3}
+nav.bottomnav>a[aria-current=page]>.nav-indicator{background:linear-gradient(180deg,#294139,#1a2b28);border-top:2px solid #6df5bf;box-shadow:none;border-radius:9px}
+@media(max-width:760px){
+ body:not(:has(.builder))>main.wrap{width:calc(100% - 28px)}
+ .hero{margin-bottom:.8rem}
+ .archive-heading{min-height:44px}
+ .archive-heading h2{font-size:1.18rem!important}
+ .archive-heading .new-build{min-height:44px}
+ #list .btnList{grid-template-columns:minmax(0,1fr) minmax(94px,40%);min-height:111px;padding:.75rem .68rem}
+ #list .preset-thumb{height:86px}
+ #editor .guided{border:none;box-shadow:none}
+ body.editor-open .editor-toolbar{background:#171f23f5}
+}
+@media(max-width:365px){.archive-filter{padding:.38rem .35rem .56rem;font-size:.74rem}#list .btnList{grid-template-columns:minmax(0,1fr) 39%;padding:.7rem .62rem}}
+@media(prefers-reduced-motion:no-preference){
+ #list .btnList{transition:transform .18s cubic-bezier(.2,.8,.25,1),border-color .2s,box-shadow .2s}
+ #list .preset-thumb img{transition:transform .25s cubic-bezier(.2,.75,.3,1)}
+ #list .btnList:active{transform:scale(.985)}
+}
+/* Card composition: full-width equipment status rail; role icon and progress at a glance. */
+#list .btnList{grid-template-rows:minmax(66px,1fr) auto;min-height:137px;row-gap:.34rem;padding:.75rem .76rem .55rem;overflow:hidden}
+#list .preset-info{align-self:center;min-width:0;gap:.3rem}
+#list .preset-name{font-size:clamp(1.05rem,4.15vw,1.24rem);line-height:1.1}
+#list .preset-weapon-name{font-size:.8rem;font-weight:620}
+#list .preset-thumb{height:74px;margin:-.22rem -.12rem;align-self:center}
+#list .preset-thumb img{transform:scale(1.16)}
+#list .btnList:hover .preset-thumb img{transform:scale(1.21) translateY(-1px)}
+#list .preset-meta{position:relative;grid-column:1/-1;grid-row:2;z-index:2;align-items:center;min-height:33px;padding:.36rem 0 0;border-top:1px solid #8299a018;display:flex;flex-wrap:nowrap;gap:.42rem}
+#list .preset-type{background:color-mix(in srgb,var(--build-color) 12%,transparent);padding:.27rem .34rem;border-radius:5px;font-size:.66rem;letter-spacing:.02em}
+#list .preset-role{display:flex;gap:.28rem;align-items:center;min-width:0;flex:1;color:#c9d4d7;font-weight:650}
+#list .preset-role img{width:23px;height:23px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px #0005)}
+#list .preset-role>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .preset-points{display:flex;align-items:center;gap:.36rem;justify-content:flex-end;flex:none;background:transparent;padding:.2rem 0;font-size:.69rem}
+.preset-meter{position:relative;display:block;width:26px;height:4px;border-radius:6px;background:#536268;overflow:hidden}
+.preset-meter i{height:100%;display:block;border-radius:6px;background:var(--build-color)}
+@media(max-width:760px){#list .btnList{min-height:133px;padding:.6rem .7rem .45rem;grid-template-columns:minmax(0,1fr) minmax(96px,43%)}#list .preset-thumb{height:77px}}
+@media(max-width:365px){#list .btnList{padding:.6rem .6rem .45rem}.preset-meter{width:17px}#list .preset-meta{gap:.28rem}#list .preset-role img{width:19px;height:19px}}
+
+/* 1.11 — centered overview, no overlap at narrow physical screens. */
+#reviewGear .review-item{min-width:0;align-items:stretch}
+#reviewGear .review-item>dt{text-align:center;display:block}
+#reviewGear .review-item>dd{text-align:center;min-width:0;overflow-wrap:break-word}
+#reviewGear .review-item:not(.review-gun)>dd{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;padding:.55rem .55rem .65rem}
+#reviewGear .review-equipment,#reviewGear .review-role{justify-content:center;align-items:center;gap:.5rem;width:100%;min-width:0;text-align:center}
+#reviewGear .review-equipment span,#reviewGear .review-role span{min-width:0;overflow-wrap:break-word;text-wrap:balance}
+.review-plates{justify-content:center;width:100%;margin:.1rem 0 .15rem}
+#reviewGear .review-points{display:grid;justify-items:center;align-content:center;gap:.34rem;width:100%;min-width:0;text-align:center}
+#reviewGear .points-ring{width:56px;height:56px;aspect-ratio:1;flex:none;display:grid;place-items:center;position:relative;isolation:isolate;border-radius:50%}
+#reviewGear .points-ring::before{inset:4px;background:#141b1e}
+#reviewGear .points-ring strong{position:absolute;inset:5px;display:grid;place-items:center;padding:0;margin:0;font:800 .69rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.045em;white-space:nowrap;color:#e9fbf1;z-index:1}
+#reviewGear .review-points small{font-size:.62rem;line-height:1.25;text-align:center;overflow-wrap:normal;color:#adcfbf;letter-spacing:.01em}
+#reviewGear .review-weapon-box{text-align:center;justify-items:center;align-items:center;margin-inline:auto}
+#reviewGear .review-weapon-box span{text-wrap:balance;overflow-wrap:break-word}
+#reviewGear .specialty-badge{justify-content:center;text-align:center;min-width:0}
+#reviewGear .specialty-badge .part-thumb{flex:none}
+@media(max-width:760px){#reviewGear .review-item>dt{padding:.58rem .4rem 0}#reviewGear .review-item>dd{padding:.4rem .45rem .6rem}#reviewGear .review-item:not(.review-gun)>dd{padding:.45rem .42rem .6rem}#reviewGear .review-equipment,#reviewGear .review-role{gap:.35rem}#reviewGear .points-ring{width:52px;height:52px}}
+@media(max-width:355px){#reviewGear .review-equipment,#reviewGear .review-role{flex-direction:column;gap:.26rem}#reviewGear .review-equipment img,#reviewGear .review-role img{width:36px;height:34px}#reviewGear .review-points small{font-size:.59rem}}
+/* Game keypad: a compact security-terminal panel rather than generic cards. */
+.keypad-page{max-width:640px;padding-top:clamp(.8rem,4vw,1.6rem)}
+#keys.keypad-card{width:100%;max-width:460px;background:transparent;border:0!important;box-shadow:none!important;padding:0}
+.keypad-heading{display:flex;align-items:center;gap:.7rem;margin:0 0 1.05rem;text-align:left}
+.keypad-heading-icon{width:43px;height:43px;display:grid;place-items:center;flex:none;background:#1d3330;border:1px solid #35544b;border-radius:10px;color:#79efbe;box-shadow:0 5px 18px #0005}
+.keypad-heading-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#keys .keypad-heading h1{font-size:clamp(1.6rem,6vw,2.2rem);text-align:left;line-height:1.1;margin:0 0 .22rem;letter-spacing:-.045em}
+#keys .keypad-caption{text-align:left;font-size:.8rem;line-height:1.4;margin:0;color:#aebcbe}
+.keypad-device{max-width:400px;margin:0 auto;padding:clamp(.7rem,3vw,1rem);position:relative;border:1px solid #4c5c5d;border-radius:15px;background:linear-gradient(145deg,#313a3e,#20292c 42%,#111b1c);box-shadow:0 18px 35px #0007,inset 0 1px #e0e9e51c,inset 0 -2px #0004}
+.keypad-status{padding:.8rem .84rem .7rem;margin-bottom:.75rem;border:1px solid #384a43;border-radius:9px;background:radial-gradient(ellipse at top right,#283e32,#0a1715 76%);box-shadow:inset 0 3px 10px #0009}
+.keypad-status-text{display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.keypad-status-text span{font:750 .67rem/1.3 ui-monospace,monospace;letter-spacing:.04em;color:#a3c8b7}
+#keypadSelectionCount{font:850 1.2rem/1 ui-monospace,monospace;color:#99ffca;letter-spacing:-.04em}
+.keypad-signal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:.58rem 0 .05rem}
+.keypad-signal i{height:4px;border-radius:4px;background:#344940;transition:background .16s,box-shadow .16s}
+.keypad-signal i.filled{background:#71efbb;box-shadow:0 0 8px #6af4af7f}
+#keys .dial{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,2vw,.65rem);padding:.15rem 0 .2rem;margin:0}
+#keys .dial button{width:100%;min-width:0;min-height:clamp(57px,15vw,72px);margin:0;position:relative;border:1px solid #53666a;border-radius:9px;background:linear-gradient(160deg,#3c474b,#263236 50%,#263033);box-shadow:0 3px 0 #0b1214,0 5px 10px #0005,inset 0 1px #d2e4e51a;font:830 clamp(1.5rem,6.5vw,1.9rem)/1 ui-monospace,monospace;color:#e0e9e8;transition:transform .12s,box-shadow .12s,background .16s,border-color .16s}
+#keys .dial button[aria-pressed="true"]{background:linear-gradient(160deg,#345949,#29483f);border-color:#7debb4;color:#c6ffdf;box-shadow:0 3px 0 #081a13,0 0 15px #6be6ae2d,inset 0 1px #90ffd92c}
+#keys .dial button[aria-pressed="true"]::after{content:"";width:7px;height:7px;position:absolute;top:9px;right:9px;background:#7affba;border-radius:50%;box-shadow:0 0 7px #7affba}
+#keys .dial button.key-reset{color:#ffc0b6;background:linear-gradient(160deg,#443637,#30292c);border-color:#655254}
+#keys .dial button[aria-label="Mostra codici"]:not(:disabled){color:#09271e;background:linear-gradient(145deg,#a0ffd9,#64e4a7);border-color:#90ffd1;box-shadow:0 3px 0 #214f3b,0 4px 14px #48d89630}
+#keys .dial button:disabled{background:#293235;color:#6b817d;border-color:#46524f;opacity:.75}
+#keys .dial button:not(:disabled):active{transform:translateY(3px);box-shadow:inset 0 2px 8px #0006}
+.keypad-device-foot{display:flex;justify-content:space-between;padding:.32rem .13rem 0;font:750 .59rem/1.2 ui-monospace,monospace;letter-spacing:.095em;color:#92a49e}
+.keypad-device-foot span:first-child{color:#c6a39c}
+.keypad-device-foot span:last-child{color:#9be6bd}
+#keys .keypad-results{max-width:400px;width:100%;margin:1.15rem auto 0;padding:0}
+#keys .keypad-results h2{text-align:left;font-size:1.12rem;margin:.3rem 0 .25rem}
+#keys #codeCount{text-align:left;color:#a1b6b8;font-size:.78rem}
+#keys #codes{gap:.45rem}
+#keys #codes button{min-height:46px;border-radius:6px;background:#1b282b;color:#cdece0;border-color:#384b4e;font-size:1rem;font-weight:850}
+#keys #codes button.bad{background:#3d292c;color:#ffbbb4;border-color:#8f5d59}
+@media(max-width:355px){.keypad-heading{gap:.52rem}.keypad-heading-icon{width:38px;height:38px}.keypad-status-text span{font-size:.60rem}.keypad-device{padding:.7rem}}
+@media(prefers-reduced-motion:reduce){#keys .dial button,.keypad-signal i{transition:none}}
+/* The long equipment labels fit below the icon rather than breaking mid-word. */
+@media(max-width:440px){
+ #reviewGear .review-equipment,#reviewGear .review-role{flex-direction:column;gap:.4rem}
+ #reviewGear .review-equipment span,#reviewGear .review-role span{width:100%;overflow-wrap:normal;hyphens:auto;text-wrap:balance}
+ #reviewGear .review-item:not(.review-gun)>dd{min-height:66px}
+}
